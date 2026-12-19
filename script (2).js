@@ -404,11 +404,14 @@ var PRODUCT_IMG = {
  (function(item, idx){
  var row = document.createElement('div');
  row.className = 'cart-row';
- row.innerHTML = ' ' +
- ' ' +
- ' ' +
- ' ' +
- ' × ';
+ row.innerHTML =
+ '<img class="cart-thumb" alt="" width="88" height="110">' +
+ '<div class="cart-row-main">' +
+ '<div class="cart-row-name"></div>' +
+ '<div class="cart-row-size cart-row-meta"></div>' +
+ '<div class="cart-row-color cart-row-meta"></div>' +
+ '</div>' +
+ '<button class="cart-del" type="button" aria-label="مسح">×</button>';
  var th = row.querySelector('.cart-thumb');
  if (th) {
  var psrc = (window.BIANKO_PRODUCT_IMG || {})[item.name];
@@ -547,89 +550,7 @@ var CAT_IMG = {
 
 
 
-/* ---------- 7:18: clean cards + options sheet ---------- */
-(function(){
- var st = document.createElement('style');
- st.textContent =
- '.item .item-line{display:none!important}' +
- '.opt-sheet{position:fixed;inset:0;z-index:120;display:none;background:rgba(7,11,18,.7)}' +
- '.opt-sheet.on{display:flex;align-items:flex-end;justify-content:center}' +
- '.opt-box{width:100%;max-width:520px;background:#0b1220;border:1px solid rgba(244,242,236,.12);border-radius:20px 20px 0 0;padding:20px 18px 24px;max-height:84vh;overflow:auto;box-shadow:0 -20px 60px rgba(0,0,0,.7)}' +
- '.opt-title{font-family:var(--ar-head);font-size:19px;font-weight:700;margin-bottom:2px}' +
- '.opt-sub{font-size:12.5px;color:rgba(244,242,236,.6);margin-bottom:16px}' +
- '.opt-lines{display:flex;flex-direction:column;gap:12px}' +
- '.opt-box .item-lbl{display:block;font-size:11.5px;color:rgba(244,242,236,.5);margin-bottom:8px}' +
- '.opt-cta{margin-top:20px;width:100%;justify-content:center}' +
- '@media(min-width:701px){.opt-sheet{align-items:center}.opt-box{border-radius:20px}}';
- document.head.appendChild(st);
-
- var sheet = document.createElement('div');
- sheet.className = 'opt-sheet';
- sheet.innerHTML = ' ' +
- ' اختار المقاس واللون، وبعدين أضف لصفحتك ' +
- ' ' +
- ' أضف لصفحتك ';
- document.body.appendChild(sheet);
- var title = sheet.querySelector('.opt-title');
- var lines = sheet.querySelector('.opt-lines');
- var cta = sheet.querySelector('.opt-cta');
- var current = null;
-
- function openFor(card) {
- current = card;
- title.textContent = card.getAttribute('data-item') || '';
- lines.innerHTML = '';
- var src = card.querySelectorAll('.item-line');
- for (var i = 0; i < src.length; i++) lines.appendChild(src[i].cloneNode(true));
- var szClone = lines.querySelectorAll('.sz');
- for (var k = 0; k < szClone.length; k++) {
- (function(idx){
- szClone[idx].addEventListener('click', function(){
- var real = current.querySelectorAll('.sz');
- if (real[idx]) real[idx].click();
- var all = lines.querySelectorAll('.sz');
- for (var m = 0; m < all.length; m++) all[m].classList.remove('on');
- this.classList.add('on');
- });
- })(k);
- }
- sheet.classList.add('on');
- }
- function hide() { sheet.classList.remove('on'); current = null; }
- sheet.addEventListener('click', function(e){ if (e.target === sheet) hide(); });
- cta.addEventListener('click', function(){
- var card = current;
- hide();
- if (!card) return;
- var add = card.querySelector('[data-add]');
- if (add) {
- card.setAttribute('data-pass', '1');
- add.click();
- }
- });
-
- function bind() {
- var cards = document.querySelectorAll('.item');
- for (var i = 0; i < cards.length; i++) {
- (function(card){
- if (card.getAttribute('data-sheet') === '1') return;
- card.setAttribute('data-sheet', '1');
- var add = card.querySelector('[data-add]');
- if (!add) return;
- add.addEventListener('click', function(e){
- if (card.getAttribute('data-pass') === '1') { card.removeAttribute('data-pass'); return; }
- e.preventDefault();
- e.stopImmediatePropagation();
- openFor(card);
- }, true);
- })(cards[i]);
- }
- }
- if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
- else bind();
- setTimeout(bind, 600);
-})();
-
+/* شيت الخيارات القديم اتشال — النسخة الشغالة تحت (v2) */
 /* ---------- شيت المقاسات والألوان v2: اطلب → مقاس + لون → السلة ---------- */
 (function(){
  var KEY='bianko_cart_v1';
@@ -709,4 +630,67 @@ var CAT_IMG = {
  /* شابلن تحت الكروت في صفحات الأقسام */
  var items=document.querySelector('.items'),ch=document.querySelector('.ch');
  if(items&&ch&&ch.parentNode){document.body.classList.add('pg-cat');items.parentNode.insertBefore(ch,items.nextSibling)}
+})();
+
+/* ---------- ثبات نافذة الشات: متقفلش بعد الإرسال + الكيبورد + استمرار الرسائل ---------- */
+(function(){
+ var panel=document.querySelector('.ch-panel'), form=document.querySelector('.ch-form'),
+     input=form?form.querySelector('input'):null, log=document.querySelector('.ch-log');
+ if(!panel||!form||!input) return;
+
+ /* أي ضغطة جوه النافذة متتحسبش "برة النافذة" */
+ document.addEventListener('click', function(e){
+  if(panel.contains(e.target)) e.stopPropagation();
+ }, true);
+ document.addEventListener('mousedown', function(e){
+  if(panel.contains(e.target)) e.stopPropagation();
+ }, true);
+ document.addEventListener('touchstart', function(e){
+  if(panel.contains(e.target)) e.stopPropagation();
+ }, true);
+
+ /* الإرسال: النافذة والكيبورد يفضلوا مفتوحين، والخانة تفضل جاهزة */
+ form.addEventListener('submit', function(){
+  window.setTimeout(function(){
+   if(!panel.hidden){
+    try{ input.focus({preventScroll:true}); }catch(err){ input.focus(); }
+   }
+   save();
+  }, 30);
+ }, false);
+
+ /* حفظ المحادثة في الجلسة */
+ function save(){
+  if(!log) return;
+  try{ sessionStorage.setItem('bianko_chat_v1', log.innerHTML); }catch(err){}
+ }
+ if(log){
+  try{
+   var saved=sessionStorage.getItem('bianko_chat_v1');
+   if(saved) log.innerHTML=saved;
+  }catch(err){}
+  var mo=new MutationObserver(save); mo.observe(log,{childList:true,subtree:true});
+ }
+
+ /* الكيبورد: ارفع النافذة فوقه وفضل ظاهرة كاملة */
+ function fitKeyboard(){
+  if(!window.visualViewport) return;
+  var vv=window.visualViewport;
+  var gap=Math.max(0, (window.innerHeight - vv.height - vv.offsetTop));
+  if(panel.hidden){ panel.style.bottom=''; return; }
+  if(gap>60){
+   panel.style.bottom=(gap+12)+'px';
+   panel.style.maxHeight=Math.max(220, vv.height-24)+'px';
+   var lb=document.querySelector('.ch-log');
+   if(lb) lb.scrollTop=lb.scrollHeight;
+  } else {
+   panel.style.bottom='';
+   panel.style.maxHeight='';
+  }
+ }
+ if(window.visualViewport){
+  window.visualViewport.addEventListener('resize',fitKeyboard);
+  window.visualViewport.addEventListener('scroll',fitKeyboard);
+ }
+ input.addEventListener('focus', function(){ window.setTimeout(fitKeyboard,120); });
 })();
