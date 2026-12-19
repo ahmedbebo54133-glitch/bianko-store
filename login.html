@@ -55,6 +55,12 @@
 .profile-empty{padding:18px;border:1px dashed rgba(244,242,236,.14);border-radius:16px;font-size:13.5px;color:rgba(244,242,236,.55)}
 .auth-out{margin-top:20px;width:100%;justify-content:center;border:1px solid rgba(229,72,77,.45);color:#f0a3a3;background:transparent}
 @media (max-width:700px){.auth-wrap,.profile-wrap{max-width:none}}
+.profile-orders{margin-top:10px;border:1px solid rgba(244,242,236,.1);border-radius:16px;overflow:hidden}
+.order-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 15px;font-size:13.5px;border-bottom:1px solid rgba(244,242,236,.07)}
+.order-row:last-child{border-bottom:0}
+.order-row strong{font-weight:700}
+.order-row span{color:rgba(244,242,236,.55);font-size:12.5px}
+.order-row em{font-style:normal;color:rgba(232,193,90,.85);font-size:12.5px}
 </style>
 </head>
 <body>
@@ -221,73 +227,187 @@
 <script src="script.js"></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
 
-<script>
-(function(){
-  var KEY='bianko_user_v1';
-  function read(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
-  function save(u){try{localStorage.setItem(KEY,JSON.stringify(u))}catch(e){}}
-  var tabLogin=document.getElementById('tabLogin'),tabSignup=document.getElementById('tabSignup');
-  var formLogin=document.getElementById('formLogin'),formSignup=document.getElementById('formSignup');
-  var authWrap=document.getElementById('authWrap'),profileWrap=document.getElementById('profileWrap');
-  function showTab(which){
-    var login=which==='login';
-    tabLogin.classList.toggle('on',login); tabSignup.classList.toggle('on',!login);
-    formLogin.hidden=!login; formSignup.hidden=login;
-  }
-  tabLogin.addEventListener('click',function(){showTab('login')});
-  tabSignup.addEventListener('click',function(){showTab('signup')});
+<script type="module">
+import { firebaseConfig } from './firebase-config.js';
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
+import { getFirestore, doc, setDoc, getDoc, collection, query, where, getDocs, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js';
 
-  function render(){
-    var u=read();
-    var t=document.getElementById('pgTitle'), d=document.getElementById('pgDesc');
-    if(!u){
-      authWrap.hidden=false; profileWrap.hidden=true;
-      if(t) t.textContent='تسجيل الدخول';
-      if(d) d.textContent='ادخل بحسابك تشوف طلباتك، أو اعمل حساب جديد في ثانية.';
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const byId = function (id) { return document.getElementById(id); };
+const tabLogin = byId('tabLogin'), tabSignup = byId('tabSignup');
+const formLogin = byId('formLogin'), formSignup = byId('formSignup');
+const authWrap = byId('authWrap'), profileWrap = byId('profileWrap');
+const pgTitle = byId('pgTitle'), pgDesc = byId('pgDesc');
+
+const ERR = {
+  'auth/email-already-in-use': 'الإيميل ده معمول بيه حساب قبل كده، جرّب تدخل بيه.',
+  'auth/invalid-email': 'الإيميل مش مكتوب صح.',
+  'auth/weak-password': 'الباسورد ضعيف — خليه ٦ حروف أو أكتر.',
+  'auth/missing-password': 'اكتب الباسورد.',
+  'auth/wrong-password': 'الباسورد غلط، جرّب تاني.',
+  'auth/invalid-credential': 'الإيميل أو الباسورد غلط.',
+  'auth/user-not-found': 'مفيش حساب بالإيميل ده.',
+  'auth/too-many-requests': 'محاولات كتير على نفس الحساب. استنى شوية وجرّب تاني.',
+  'auth/network-request-failed': 'النت واقف، اتأكد من الاتصال وجرّب تاني.',
+  'auth/unauthorized-domain': 'الدومين ده مش متفعّل في إعدادات Firebase.',
+  'auth/operation-not-allowed': 'الدخول بالإيميل مش مفعّل دلوقتي.',
+  'permission-denied': 'مش مسموح بالعملية دي.'
+};
+
+function arErr(e) {
+  const code = (e && e.code) ? String(e.code) : '';
+  return ERR[code] || 'حصلت مشكلة، جرّب تاني.';
+}
+function err(id, msg) { const e = byId(id); e.textContent = msg; e.hidden = false; }
+function clearErr(id) { const e = byId(id); e.hidden = true; e.textContent = ''; }
+function busy(btn, on, label) {
+  if (!btn) return;
+  btn.disabled = !!on;
+  if (on) { btn.dataset.t = btn.textContent; btn.textContent = label; }
+  else if (btn.dataset.t) { btn.textContent = btn.dataset.t; }
+}
+
+function showTab(which) {
+  const login = which === 'login';
+  tabLogin.classList.toggle('on', login);
+  tabSignup.classList.toggle('on', !login);
+  formLogin.hidden = !login;
+  formSignup.hidden = login;
+}
+tabLogin.addEventListener('click', function () { showTab('login'); });
+tabSignup.addEventListener('click', function () { showTab('signup'); });
+
+function setLoggedOut() {
+  authWrap.hidden = false;
+  profileWrap.hidden = true;
+  pgTitle.textContent = 'تسجيل الدخول';
+  pgDesc.textContent = 'ادخل بحسابك تشوف طلباتك، أو اعمل حساب جديد في ثانية.';
+}
+
+function fillProfile(user, info) {
+  const name = (info && info.name) ? info.name : '';
+  const email = (info && info.email) ? info.email : (user.email || '');
+  const phone = (info && info.phone) ? info.phone : '';
+  const first = name.trim().split(/\s+/)[0] || '';
+  pgTitle.textContent = 'حسابي';
+  pgDesc.textContent = first ? ('أهلاً ' + first + '، دي بيانات حسابك وطلباتك.') : 'دي بيانات حسابك وطلباتك.';
+  byId('pfName').textContent = name || '—';
+  byId('pfName2').textContent = name || '—';
+  byId('pfEmail').textContent = email || '—';
+  byId('pfEmail2').textContent = email || '—';
+  byId('pfPhone').textContent = phone || '—';
+  byId('pfAv').textContent = (name || email || 'ب').trim().charAt(0);
+}
+
+function fmtDate(value) {
+  try {
+    const d = value && value.toDate ? value.toDate() : (value ? new Date(value) : null);
+    if (!d || isNaN(d.getTime())) return '';
+    return d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' });
+  } catch (e) { return ''; }
+}
+
+function orderRow(id, o) {
+  const num = String(o.number || id || '').slice(0, 12).toUpperCase();
+  const when = fmtDate(o.createdAt || o.created_at || o.date);
+  const status = o.status ? String(o.status) : '';
+  const cells = '<strong>طلب #' + num + '</strong><span>' + when + '</span>';
+  return '<div class="order-row">' + cells + (status ? '<em>' + status + '</em>' : '') + '</div>';
+}
+
+async function loadOrders(user) {
+  const box = byId('pfOrders');
+  box.className = 'profile-empty';
+  box.textContent = 'بنحمّل طلباتك...';
+  try {
+    const snap = await getDocs(query(collection(db, 'orders'), where('uid', '==', user.uid)));
+    if (snap.empty) {
+      box.className = 'profile-empty';
+      box.textContent = 'مفيش طلبات لسه. أول ما تطلب حاجة هتلاقيها هنا.';
       return;
     }
-    authWrap.hidden=true; profileWrap.hidden=false;
-    var first=(u.name||'').trim().split(/\s+/)[0]||'';
-    if(t) t.textContent='حسابي';
-    if(d) d.textContent= first ? ('أهلاً '+first+'، دي بيانات حسابك وطلباتك.') : 'دي بيانات حسابك وطلباتك.';
-    document.getElementById('pfName').textContent=u.name||'—';
-    document.getElementById('pfName2').textContent=u.name||'—';
-    document.getElementById('pfEmail').textContent=u.email||'—';
-    document.getElementById('pfEmail2').textContent=u.email||'—';
-    document.getElementById('pfPhone').textContent=u.phone||'—';
-    document.getElementById('pfAv').textContent=(u.name||'ب').trim().charAt(0);
+    let html = '';
+    snap.forEach(function (d) { html += orderRow(d.id, d.data() || {}); });
+    box.className = 'profile-orders';
+    box.innerHTML = html;
+  } catch (e) {
+    box.className = 'profile-empty';
+    box.textContent = 'مش قادرين نجيب طلباتك دلوقتي، جرّب تحدّث الصفحة.';
   }
-  function err(id,msg){var e=document.getElementById(id);e.textContent=msg;e.hidden=false}
-  function clearErr(id){var e=document.getElementById(id);e.hidden=true;e.textContent=''}
+}
 
-  formLogin.addEventListener('submit',function(e){
-    e.preventDefault(); clearErr('lgErr');
-    var em=document.getElementById('lgEmail').value.trim(), pw=document.getElementById('lgPass').value;
-    if(!em||!pw){err('lgErr','اكتب الإيميل والباسورد');return}
-    var u=read();
-    if(!u||u.email!==em){err('lgErr','مفيش حساب بالإيميل ده على الجهاز');return}
-    save(u); render();
-  });
+async function showProfile(user) {
+  authWrap.hidden = true;
+  profileWrap.hidden = false;
+  let info = null;
+  try {
+    const snap = await getDoc(doc(db, 'users', user.uid));
+    if (snap.exists()) info = snap.data();
+  } catch (e) { info = null; }
+  fillProfile(user, info);
+  loadOrders(user);
+}
 
-  formSignup.addEventListener('submit',function(e){
-    e.preventDefault(); clearErr('suErr');
-    var name=document.getElementById('suName').value.trim();
-    var email=document.getElementById('suEmail').value.trim();
-    var phone=document.getElementById('suPhone').value.trim();
-    var pass=document.getElementById('suPass').value;
-    if(!name||!email||!phone||!pass){err('suErr','كمّل كل الحقول');return}
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){err('suErr','الإيميل مش صحيح');return}
-    /* TODO: اربط هنا بالداتابيز (Firebase) بدل الحفظ المحلي */
-    save({name:name,email:email,phone:phone,pass:pass});
-    render();
-  });
+formSignup.addEventListener('submit', async function (e) {
+  e.preventDefault();
+  clearErr('suErr');
+  const name = byId('suName').value.trim();
+  const email = byId('suEmail').value.trim();
+  const phone = byId('suPhone').value.trim();
+  const pass = byId('suPass').value;
+  if (!name || !email || !phone || !pass) { err('suErr', 'كمّل كل الحقول'); return; }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err('suErr', 'الإيميل مش مكتوب صح'); return; }
+  if (pass.length < 6) { err('suErr', 'الباسورد لازم ٦ حروف أو أكتر'); return; }
+  const btn = formSignup.querySelector('button[type=submit]');
+  busy(btn, true, 'بنعمل الحساب...');
+  try {
+    const cred = await createUserWithEmailAndPassword(auth, email, pass);
+    try {
+      await setDoc(doc(db, 'users', cred.user.uid), {
+        name: name, email: email, phone: phone, createdAt: serverTimestamp()
+      });
+    } catch (inner) {
+      err('suErr', 'الحساب اتعمل بس البيانات مسمعتش، جرّب تحدّث الصفحة.');
+    }
+    formSignup.reset();
+  } catch (ex) {
+    err('suErr', arErr(ex));
+  } finally {
+    busy(btn, false);
+  }
+});
 
-  document.getElementById('btnLogout').addEventListener('click',function(){
-    try{localStorage.removeItem(KEY)}catch(e){}
-    render();
-  });
-  render();
-})();
+formLogin.addEventListener('submit', async function (e) {
+  e.preventDefault();
+  clearErr('lgErr');
+  const email = byId('lgEmail').value.trim();
+  const pass = byId('lgPass').value;
+  if (!email || !pass) { err('lgErr', 'اكتب الإيميل والباسورد'); return; }
+  const btn = formLogin.querySelector('button[type=submit]');
+  busy(btn, true, 'بندخل...');
+  try {
+    await signInWithEmailAndPassword(auth, email, pass);
+    formLogin.reset();
+  } catch (ex) {
+    err('lgErr', arErr(ex));
+  } finally {
+    busy(btn, false);
+  }
+});
+
+byId('btnLogout').addEventListener('click', async function () {
+  try { await signOut(auth); } catch (e) { }
+});
+
+setLoggedOut();
+showTab('login');
+onAuthStateChanged(auth, function (user) {
+  if (user) { showProfile(user); } else { setLoggedOut(); }
+});
 </script>
 </body>
 </html>
