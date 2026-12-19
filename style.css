@@ -811,8 +811,14 @@ p,li,.sec-lead,.pg-lead,.item-desc,.card-desc,.hero .lead{line-height:1.85}
 .btn-ghost:hover{background:rgba(237,237,237,.05)}
 
 /* ================= 7:40: cart redesign ================= */
-body.pg-cart .ch{display:none!important}
-.pg-cart main{padding-bottom:150px}
+.pg-cart main{padding-bottom:170px}
+/* chaplin + whatsapp stay visible on cart but sit above the sticky CTA */
+.pg-cart .wa-float{bottom:calc(104px + 14px)}
+.pg-cart .ch{bottom:calc(104px + 14px + 58px + 12px)}
+@media (max-width:720px){
+  .pg-cart .wa-float{bottom:calc(104px + 12px)}
+  .pg-cart .ch{bottom:calc(104px + 12px + 56px + 12px)}
+}
 .cart-list{display:flex;flex-direction:column;gap:12px}
 .cart-row{display:flex;align-items:flex-start;gap:14px;background:#141414;border:1px solid rgba(237,237,237,.12);border-radius:16px;padding:12px}
 .cart-thumb{width:88px;height:110px;border-radius:12px;object-fit:cover;flex:0 0 auto;background:#1c1c1c;border:1px solid rgba(237,237,237,.08)}
