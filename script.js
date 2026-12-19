@@ -643,3 +643,16 @@ var CAT_IMG = {
   send.addEventListener('pointerdown', function(e){ if(e.pointerType==='mouse') e.preventDefault(); });
  }
 })();
+
+/* ---------- وش شابلن في هيدر النافذة (زي تشوبر) ---------- */
+(function(){
+ var top=document.querySelector('.ch-top');
+ var big=document.querySelector('.ch-btn img');
+ if(!top||!big) return;
+ var face=document.createElement('img');
+ face.className='ch-face'; face.alt='شابلن'; face.src=big.getAttribute('src')||'assets/chaplin-01-v5.png';
+ top.insertBefore(face, top.firstChild);
+ function sync(){ var s=big.getAttribute('src'); if(s && face.getAttribute('src')!==s) face.setAttribute('src', s); }
+ new MutationObserver(sync).observe(big,{attributes:true,attributeFilter:['src']});
+ sync();
+})();
