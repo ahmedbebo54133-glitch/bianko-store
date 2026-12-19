@@ -1,0 +1,8 @@
+/* mobile: chaplin 110px + bottom clearance (6:54) */
+@media (max-width:700px){
+  .ch-btn{--chw:110px}
+  .ch{bottom:74px}
+  main{padding-bottom:230px}
+  .items{padding-bottom:20px}
+  .ftr{padding-bottom:250px}
+}
