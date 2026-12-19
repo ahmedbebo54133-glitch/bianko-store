@@ -30,7 +30,7 @@ function cardHTML(p) {
     return '<button class="sz" type="button" data-sz="' + esc(s) + '">' + esc(s) + '</button>';
   }).join('');
   var colors = (p.colors || []).map(function (c) {
-    return '<span class="cl">' + esc(c) + '</span>';
+    return '<button class="cl" type="button" data-cl="' + esc(c) + '">' + esc(c) + '</button>';
   }).join('');
   var img = p.image ? '<img class="item-img" src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy">' : '';
   var cta = p.soldOut
