@@ -632,65 +632,15 @@ var CAT_IMG = {
  if(items&&ch&&ch.parentNode){document.body.classList.add('pg-cat');items.parentNode.insertBefore(ch,items.nextSibling)}
 })();
 
-/* ---------- ثبات نافذة الشات: متقفلش بعد الإرسال + الكيبورد + استمرار الرسائل ---------- */
+/* ---------- الشات: سلوك واحد نضيف (بدون أي ترقيع) ---------- */
 (function(){
- var panel=document.querySelector('.ch-panel'), form=document.querySelector('.ch-form'),
-     input=form?form.querySelector('input'):null, log=document.querySelector('.ch-log');
- if(!panel||!form||!input) return;
-
- /* أي ضغطة جوه النافذة متتحسبش "برة النافذة" */
- document.addEventListener('click', function(e){
-  if(panel.contains(e.target)) e.stopPropagation();
- }, true);
- document.addEventListener('mousedown', function(e){
-  if(panel.contains(e.target)) e.stopPropagation();
- }, true);
- document.addEventListener('touchstart', function(e){
-  if(panel.contains(e.target)) e.stopPropagation();
- }, true);
-
- /* الإرسال: النافذة والكيبورد يفضلوا مفتوحين، والخانة تفضل جاهزة */
- form.addEventListener('submit', function(){
-  window.setTimeout(function(){
-   if(!panel.hidden){
-    try{ input.focus({preventScroll:true}); }catch(err){ input.focus(); }
-   }
-   save();
-  }, 30);
- }, false);
-
- /* حفظ المحادثة في الجلسة */
- function save(){
-  if(!log) return;
-  try{ sessionStorage.setItem('bianko_chat_v1', log.innerHTML); }catch(err){}
- }
- if(log){
-  try{
-   var saved=sessionStorage.getItem('bianko_chat_v1');
-   if(saved) log.innerHTML=saved;
-  }catch(err){}
-  var mo=new MutationObserver(save); mo.observe(log,{childList:true,subtree:true});
- }
-
-
-})();
-
-
-/* ---------- الشات: الكيبورد يفضل مفتوح بعد الإرسال + شيل الأسئلة المثبتة ---------- */
-(function(){
- var form=document.querySelector('.ch-form'); if(!form) return;
- var input=form.querySelector('input');
+ var form=document.querySelector('.ch-form');
+ if(!form) return;
  var send=form.querySelector('button')||form.querySelector('input[type=submit]');
  var chips=document.querySelector('.ch-chips');
- if(chips&&chips.parentNode) chips.parentNode.removeChild(chips);
+ if(chips&&chips.parentNode) chips.parentNode.removeChild(chips);   /* تشوبر مالوش أسئلة مثبتة */
  if(send){
   send.addEventListener('mousedown', function(e){ e.preventDefault(); });
   send.addEventListener('pointerdown', function(e){ if(e.pointerType==='mouse') e.preventDefault(); });
  }
- form.addEventListener('submit', function(){
-  window.setTimeout(function(){
-   var p=document.querySelector('.ch-panel');
-   if(input && p && !p.hidden){ try{ input.focus({preventScroll:true}); }catch(err){ input.focus(); } }
-  },20);
- }, false);
 })();
