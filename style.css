@@ -845,3 +845,6 @@ p,li,.sec-lead,.pg-lead,.item-desc,.card-desc,.hero .lead{line-height:1.85}
 .cart-empty-ico{width:46px;height:46px;color:rgba(237,237,237,.45);margin:0 auto 14px}
 .cart-empty-t{font-size:17px;font-weight:700;color:#ededed;margin-bottom:6px}
 .cart-empty-s{font-size:13.8px;color:rgba(237,237,237,.66);margin-bottom:16px;line-height:1.7}
+
+/* single item in a category: full width, centred */
+.items .item:only-child{grid-column:1/-1;max-width:520px;margin-inline:auto}
