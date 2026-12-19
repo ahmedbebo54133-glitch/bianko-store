@@ -672,49 +672,5 @@ var CAT_IMG = {
   var mo=new MutationObserver(save); mo.observe(log,{childList:true,subtree:true});
  }
 
- /* الكيبورد: ارفع النافذة فوقه وفضل ظاهرة كاملة */
- function fitKeyboard(){
-  if(!window.visualViewport) return;
-  var vv=window.visualViewport;
-  var gap=Math.max(0, (window.innerHeight - vv.height - vv.offsetTop));
-  if(panel.hidden){ panel.style.bottom=''; return; }
-  if(gap>60){
-   panel.style.bottom=(gap+12)+'px';
-   panel.style.maxHeight=Math.max(220, vv.height-24)+'px';
-   var lb=document.querySelector('.ch-log');
-   if(lb) lb.scrollTop=lb.scrollHeight;
-  } else {
-   panel.style.bottom='';
-   panel.style.maxHeight='';
-  }
- }
- if(window.visualViewport){
-  window.visualViewport.addEventListener('resize',fitKeyboard);
-  window.visualViewport.addEventListener('scroll',fitKeyboard);
- }
- input.addEventListener('focus', function(){ window.setTimeout(fitKeyboard,120); });
-})();
 
 /* build 2026-12-19 21:29 */
-
-/* ---------- شابلن: نفس هيكل نافذة تشوبر (panel مطلق فوق الشخصية + is-open) ---------- */
-(function(){
- var ch=document.querySelector('.ch'); if(!ch) return;
- var panel=ch.querySelector('.ch-panel'), btn=ch.querySelector('.ch-btn');
- if(!panel||!btn) return;
- var root=document.createElement('div'); root.id='chopRoot';
- root.appendChild(panel);
- var fresh=btn.cloneNode(true);
- root.appendChild(fresh);
- document.body.appendChild(root);
- if(ch.parentNode) ch.parentNode.removeChild(ch);
- function sync(){ root.classList.toggle('is-open', !panel.hidden); }
- fresh.addEventListener('click', function(e){
-  e.preventDefault(); e.stopPropagation();
-  panel.hidden = !panel.hidden;
-  sync();
-  if(!panel.hidden){ var i=panel.querySelector('input'); if(i) window.setTimeout(function(){ try{i.focus({preventScroll:true})}catch(err){i.focus()} },120); }
- });
- new MutationObserver(sync).observe(panel,{attributes:true,attributeFilter:['hidden']});
- sync();
-})();
