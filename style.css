@@ -855,10 +855,17 @@ p,li,.sec-lead,.pg-lead,.item-desc,.card-desc,.hero .lead{line-height:1.85}
 @media (max-width:720px){
  .items{grid-template-columns:1fr;max-width:none}
 }
-/* empty cart: keep Chaplin clear of the empty card */
-.pg-cart .cart-empty{margin-bottom:196px}
 /* chat: ياخد الشاشة على الموبايل والانبوت يفضل ظاهر */
 @media (max-width:700px){
  .ch-panel{max-height:min(80vh, 80dvh)}
  .ch-form{padding-bottom:calc(11px + env(safe-area-inset-bottom))}
+}
+/* empty cart on mobile: card compact, شابلن والواتساب تحت الكارت ومش فوقه */
+@media (max-width:700px){
+ .pg-cart .cart-empty{padding:20px 16px}
+ .pg-cart .cart-empty-ico{width:30px;height:30px;margin:0 auto 6px}
+ .pg-cart .cart-empty-t{font-size:15.5px;margin-bottom:3px}
+ .pg-cart .cart-empty-s{font-size:12.8px;margin-bottom:10px;line-height:1.55}
+ .pg-cart .ch{bottom:118px}
+ .pg-cart .wa-float{bottom:70px}
 }
