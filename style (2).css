@@ -752,3 +752,28 @@ main{padding-bottom:clamp(90px,9vw,130px)}
 
 /* ---------- chaplin: cream figure via inversion (sharp on dark) ---------- */
 .ch-btn img{filter:invert(1) sepia(.22) saturate(.5) brightness(1.04) contrast(1.06)}
+
+/* ---------- 6:46: mobile chaplin 80px + clearance ---------- */
+.ch-btn img{filter:none}
+@media (max-width:700px){
+  .ch-btn{--chw:80px}
+  .ch{bottom:72px}
+  main{padding-bottom:190px}
+  .ftr{padding-bottom:210px}
+  .items{padding-bottom:8px}
+  .item-cta{margin-top:auto}
+}
+
+/* ---------- 6:48: typographic hero (shop photo removed) ---------- */
+.hero{min-height:calc(100vh - 96px);display:flex;align-items:center;padding-block:clamp(40px,7vh,90px) clamp(150px,20vh,230px)}
+.hero-grid{display:block}
+.hero-copy{max-width:820px;margin-inline:auto;text-align:center}
+.hero h1{font-size:clamp(38px,6.2vw,78px);line-height:1.14}
+.lead{margin-inline:auto;max-width:56ch;font-size:clamp(15px,1.35vw,18px)}
+.hero-cta{justify-content:center}
+.hero-facts{justify-content:center}
+.eyebrow{justify-content:center}
+@media (max-width:700px){
+  .hero{min-height:auto;padding-block:34px 170px}
+  .hero h1{font-size:clamp(32px,9vw,44px)}
+}
