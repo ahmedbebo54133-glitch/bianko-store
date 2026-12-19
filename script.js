@@ -374,6 +374,27 @@ var PRODUCT_IMG = {
  this.classList.add('on');
  });
  }
+ var spans = card.querySelectorAll('.colors .cl');
+ for (var sp = 0; sp < spans.length; sp++) {
+ (function(node){
+ if (node.tagName === 'BUTTON') return;
+ var txt = (node.textContent || '').trim();
+ var b = document.createElement('button');
+ b.type = 'button';
+ b.className = 'cl';
+ b.setAttribute('data-cl', txt);
+ b.textContent = txt;
+ node.parentNode.replaceChild(b, node);
+ })(spans[sp]);
+ }
+ var cls = card.querySelectorAll('.colors .cl');
+ for (var ci = 0; ci < cls.length; ci++) {
+ cls[ci].addEventListener('click', function(){
+ var all = card.querySelectorAll('.colors .cl');
+ for (var m = 0; m < all.length; m++) all[m].classList.remove('on');
+ this.classList.add('on');
+ });
+ }
  var add = card.querySelector('[data-add]');
  if (!add) return;
  add.addEventListener('click', function(){
@@ -382,12 +403,15 @@ var PRODUCT_IMG = {
  if (!on && btns[0]) btns[0].classList.add('on');
  var list = read();
  var name = card.getAttribute('data-item');
- var dup = false;
- for (var d = 0; d < list.length; d++) {
- if (list[d].name === name && list[d].size === size) dup = true;
+ var onCl = card.querySelector('.cl.on');
+ var color = onCl ? onCl.getAttribute('data-cl') : (cls[0] ? cls[0].getAttribute('data-cl') : '');
+ if (!onCl && cls[0]) cls[0].classList.add('on');
+ var dupC = false;
+ for (var dc = 0; dc < list.length; dc++) {
+ if (list[dc].name === name && list[dc].size === size && (list[dc].color || '') === (color || '')) dupC = true;
  }
- if (dup) { toast('القطعة دي مضافة بالفعل'); return; }
- list.push({ name: name, cat: card.getAttribute('data-cat') || '', size: size });
+ if (dupC) { toast('القطعة دي مضافة بالفعل'); return; }
+ list.push({ name: name, cat: card.getAttribute('data-cat') || '', size: size, color: color });
  write(list);
  toast('تمت الإضافة إلى سلتك');
  });
