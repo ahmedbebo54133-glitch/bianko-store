@@ -309,10 +309,10 @@ var CHAPLIN = {
       (function(item, idx){
         var row = document.createElement('div');
         row.className = 'cart-row';
-        row.innerHTML = '<div class="cart-row-main"><span class="cart-row-name"></span>' +
+        row.innerHTML = '<button class="cart-del" type="button" aria-label="مسح">×</button>' +
+                        '<div class="cart-row-main"><span class="cart-row-name"></span>' +
                         '<span class="cart-row-meta"></span></div>' +
-                        '<span class="cart-row-size"></span>' +
-                        '<button class="cart-del" type="button" aria-label="مسح">×</button>';
+                        '<span class="cart-row-size"></span>';
         row.querySelector('.cart-row-name').textContent = item.name;
         row.querySelector('.cart-row-meta').textContent = item.cat;
         row.querySelector('.cart-row-size').textContent = 'مقاس ' + item.size;
