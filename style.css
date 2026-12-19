@@ -4,17 +4,17 @@
    ============================================================ */
 
 :root{
-  --bg:#050505;
-  --bg-soft:#080808;
-  --surface:#0a0a0a;
-  --surface-2:#0f0f0f;
-  --line:rgba(247,244,238,.055);
-  --line-2:rgba(247,244,238,.10);
-  --line-3:rgba(247,244,238,.20);
-  --text:#fffdf9;
+  --bg:#0a0a0a;
+  --bg-soft:#0d0d0d;
+  --surface:#111111;
+  --surface-2:#161616;
+  --line:rgba(237,237,237,.10);
+  --line-2:rgba(237,237,237,.16);
+  --line-3:rgba(237,237,237,.24);
+  --text:#ededed;
   --gold:#a81c22;
-  --muted:rgba(247,244,238,.56);
-  --muted-2:rgba(247,244,238,.36);
+  --muted:rgba(237,237,237,.68);
+  --muted-2:rgba(237,237,237,.48);
   --ar:"Tajawal", system-ui, -apple-system, "Segoe UI", sans-serif;
   --ar-head:"Almarai", "Tajawal", system-ui, sans-serif;
   --latin:"Manrope", "Helvetica Neue", Arial, sans-serif;
@@ -795,3 +795,17 @@ section[id]{scroll-margin-top:92px}
 /* ---------- 7:34: deeper dark, hairline cards ---------- */
 .card,.item,.contact,.pg-note{border-color:rgba(247,244,238,.055)}
 .hdr.is-stuck{background:rgba(5,5,5,.92)}
+
+/* ================= 7:38: calm, readable dark — no motion ================= */
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.reveal{opacity:1!important;transform:none!important;filter:none!important;visibility:visible!important}
+body{font-size:16px;line-height:1.78}
+p,li,.sec-lead,.pg-lead,.item-desc,.card-desc,.hero .lead{line-height:1.85}
+.item-desc,.card-desc{font-size:13.6px;color:rgba(237,237,237,.70)}
+.sec-lead,.pg-lead{font-size:16px;color:rgba(237,237,237,.72)}
+.card,.item,.contact,.pg-note{background:#111111;border:1px solid rgba(237,237,237,.10)}
+.card:hover,.item:hover{transform:none;border-color:rgba(237,237,237,.16)}
+.ch-btn img{filter:drop-shadow(0 0 9px rgba(237,237,237,.16))}
+.ch-btn{filter:none}
+.hdr.is-stuck{background:rgba(10,10,10,.94)}
+.btn-ghost:hover{background:rgba(237,237,237,.05)}
