@@ -18,6 +18,76 @@ var CHAPLIN = {
   angry:      'assets/chaplin-09-angry.png'
 };
 
+/* ---------- صور المنتجات ----------
+   صور مجانية من Unsplash (ترخيص يسمح بالاستخدام التجاري، من غير حقوق).
+   مفيش أي لوجو ماركة في أي صورة. المقاس: 800×1000 (webp) — كل الكروت بنفس النسبة. */
+var PRODUCT_IMG = {
+  'قميص كلاسيك': 'https://images.unsplash.com/photo-1668656690099-49987f3425f8?w=800&h=1000&fit=crop&crop=faces,entropy&q=72&fm=webp&auto=format',
+  'قميص كاجوال': 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=800&h=1000&fit=crop&crop=faces,entropy&q=72&fm=webp&auto=format',
+  'قميص مقلم': 'https://images.unsplash.com/photo-1603984103828-0301b174469d?w=800&h=1000&fit=crop&crop=faces,entropy&q=72&fm=webp&auto=format',
+  'قميص كتان': 'https://images.unsplash.com/photo-1713881587420-113c1c43e28a?w=800&h=1000&fit=crop&crop=faces,entropy&q=72&fm=webp&auto=format',
+  'قميص أسود': 'https://images.unsplash.com/photo-1618354691551-44de113f0164?w=800&h=1000&fit=crop&crop=faces,entropy&q=72&fm=webp&auto=format',
+  'تيشيرت أوفرسايز': 'https://images.unsplash.com/photo-1574180566232-aaad1b5b8450?w=800&h=1000&fit=crop&crop=faces,entropy&q=72&fm=webp&auto=format',
+  'تيشيرت سادة': 'https://images.unsplash.com/photo-1722310752951-4d459d28c678?w=800&h=1000&fit=crop&crop=faces,entropy&q=72&fm=webp&auto=format',
+  'تيشيرت بولو': 'https://images.unsplash.com/photo-1779907448384-bcd21af9bbbf?w=800&h=1000&fit=crop&crop=faces,entropy&q=72&fm=webp&auto=format',
+  'تيشيرت كم طويل': 'https://images.unsplash.com/photo-1671438118257-cefa6c86fd50?w=800&h=1000&fit=crop&crop=faces,entropy&q=72&fm=webp&auto=format',
+  'تيشيرت بطبعة': 'https://images.unsplash.com/photo-1778426140719-26f148a046ce?w=800&h=1000&fit=crop&crop=faces,entropy&q=72&fm=webp&auto=format',
+  'هودي أوفرسايز': 'https://images.unsplash.com/photo-1688111421205-a0a85415b224?w=800&h=1000&fit=crop&crop=faces,entropy&q=72&fm=webp&auto=format',
+  'سويت شيرت رقبة دائرية': 'https://images.unsplash.com/photo-1618354691551-44de113f0164?w=800&h=1000&fit=crop&crop=faces,entropy&q=72&fm=webp&auto=format',
+  'سويت شيرت زيب': 'https://images.unsplash.com/photo-1647771746277-eac927afab2c?w=800&h=1000&fit=crop&crop=faces,entropy&q=72&fm=webp&auto=format',
+  'سويت شيرت بطبعة': 'https://images.unsplash.com/photo-1625880014195-928b3ee7008b?w=800&h=1000&fit=crop&crop=faces,entropy&q=72&fm=webp&auto=format',
+  'بنطلون جينز': 'https://images.unsplash.com/photo-1602293589930-45aad59ba3ab?w=800&h=1000&fit=crop&crop=faces,entropy&q=72&fm=webp&auto=format',
+  'بنطلون تشينو': 'https://images.unsplash.com/photo-1791573391881-98b6b072e7ff?w=800&h=1000&fit=crop&crop=faces,entropy&q=72&fm=webp&auto=format',
+  'بنطلون قماش': 'https://images.unsplash.com/photo-1604822106141-d9dccd171fad?w=800&h=1000&fit=crop&crop=faces,entropy&q=72&fm=webp&auto=format',
+  'بنطلون كارجو': 'https://images.unsplash.com/photo-1548883354-7622d03aca27?w=800&h=1000&fit=crop&crop=faces,entropy&q=72&fm=webp&auto=format',
+  'بنطلون رياضي': 'https://images.unsplash.com/photo-1706177208693-2e3c68e5f0f2?w=800&h=1000&fit=crop&crop=faces,entropy&q=72&fm=webp&auto=format',
+  'جاكيت جينز': 'https://images.unsplash.com/photo-1611312449408-fcece27cdbb7?w=800&h=1000&fit=crop&crop=faces,entropy&q=72&fm=webp&auto=format',
+  'جاكيت بومبر': 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800&h=1000&fit=crop&crop=faces,entropy&q=72&fm=webp&auto=format',
+  'جاكيت جلد': 'https://images.unsplash.com/photo-1623854156816-4c4fc355ffc7?w=800&h=1000&fit=crop&crop=faces,entropy&q=72&fm=webp&auto=format',
+  'جاكيت خفيف': 'https://images.unsplash.com/photo-1776054597118-eac1f833445a?w=800&h=1000&fit=crop&crop=faces,entropy&q=72&fm=webp&auto=format',
+  'حذاء كلاسيك': 'https://images.unsplash.com/photo-1770198408387-7f45e5d6c056?w=800&h=1000&fit=crop&crop=faces,entropy&q=72&fm=webp&auto=format',
+  'حذاء لوفر': 'https://images.unsplash.com/photo-1784822041003-504771076494?w=800&h=1000&fit=crop&crop=faces,entropy&q=72&fm=webp&auto=format',
+  'بوت': 'https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=800&h=1000&fit=crop&crop=faces,entropy&q=72&fm=webp&auto=format',
+  'حذاء كاجوال': 'https://images.unsplash.com/photo-1642978602806-7c9f4274fbb2?w=800&h=1000&fit=crop&crop=faces,entropy&q=72&fm=webp&auto=format',
+  'كوتشي رياضي': 'https://images.unsplash.com/photo-1562046433-dd0db5baddcd?w=800&h=1000&fit=crop&crop=faces,entropy&q=72&fm=webp&auto=format',
+  'كوتشي مشي': 'https://images.unsplash.com/photo-1656164753657-8ff832063a71?w=800&h=1000&fit=crop&crop=faces,entropy&q=72&fm=webp&auto=format',
+  'كوتشي كاجوال': 'https://images.unsplash.com/photo-1727061180303-d91cdeca6f9c?w=800&h=1000&fit=crop&crop=faces,entropy&q=72&fm=webp&auto=format',
+  'كوتشي أوفرسايز': 'https://images.unsplash.com/photo-1603808033176-9d134e6f2c74?w=800&h=1000&fit=crop&crop=faces,entropy&q=72&fm=webp&auto=format',
+  'حزام جلد': 'https://images.unsplash.com/photo-1711443982852-b3df5c563448?w=800&h=1000&fit=crop&crop=faces,entropy&q=72&fm=webp&auto=format',
+  'كاب': 'https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=800&h=1000&fit=crop&crop=faces,entropy&q=72&fm=webp&auto=format',
+  'كرافتة': 'https://images.unsplash.com/photo-1589756823695-278bc923f962?w=800&h=1000&fit=crop&crop=faces,entropy&q=72&fm=webp&auto=format',
+  'محفظة': 'https://images.unsplash.com/photo-1620109177168-9f1c9ac4485d?w=800&h=1000&fit=crop&crop=faces,entropy&q=72&fm=webp&auto=format',
+  'جوارب': 'https://images.unsplash.com/photo-1640026199235-c24aa417b552?w=800&h=1000&fit=crop&crop=faces,entropy&q=72&fm=webp&auto=format'
+};
+
+(function(){
+  function applyProductImages(){
+    var cards = document.querySelectorAll('.item');
+    for (var i = 0; i < cards.length; i++) {
+      var el = cards[i];
+      if (el.querySelector('.item-img')) continue;
+      var name = el.getAttribute('data-item');
+      var src = PRODUCT_IMG[name];
+      if (!src) continue;
+      var img = document.createElement('img');
+      img.className = 'item-img';
+      img.src = src;
+      img.alt = name + ' — BIANKO STORE';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.width = 800; img.height = 1000;
+      el.insertBefore(img, el.firstChild);
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyProductImages);
+  } else {
+    applyProductImages();
+  }
+  window.BIANKO_PRODUCT_IMG = PRODUCT_IMG;
+})();
+
+
 (function () {
   'use strict';
 
@@ -310,9 +380,15 @@ var CHAPLIN = {
         var row = document.createElement('div');
         row.className = 'cart-row';
         row.innerHTML = '<button class="cart-del" type="button" aria-label="مسح">×</button>' +
+                        '<img class="cart-thumb" alt="" />' +
                         '<div class="cart-row-main"><span class="cart-row-name"></span>' +
                         '<span class="cart-row-meta"></span></div>' +
                         '<span class="cart-row-size"></span>';
+        var th = row.querySelector('.cart-thumb');
+        if (th) {
+          var psrc = (window.BIANKO_PRODUCT_IMG || {})[item.name];
+          if (psrc) { th.src = psrc; th.alt = item.name; } else { th.remove(); }
+        }
         row.querySelector('.cart-row-name').textContent = item.name;
         row.querySelector('.cart-row-meta').textContent = item.cat;
         row.querySelector('.cart-row-size').textContent = 'مقاس ' + item.size;
