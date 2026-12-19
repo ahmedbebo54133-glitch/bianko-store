@@ -656,3 +656,15 @@ var CAT_IMG = {
  new MutationObserver(sync).observe(big,{attributes:true,attributeFilter:['src']});
  sync();
 })();
+
+/* ---------- زرار الحساب في الهيدر يودّي على صفحة login.html ---------- */
+(function(){
+ var btn=document.getElementById('authOpen');
+ if(!btn||!btn.parentNode) return;
+ var fresh=btn.cloneNode(true);
+ btn.parentNode.replaceChild(fresh, btn);
+ fresh.addEventListener('click', function(e){
+  e.preventDefault(); e.stopPropagation();
+  location.href='login.html';
+ });
+})();

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حسابي — BIANKO STORE</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+<meta name="description" content="جاكيتات في BIANKO STORE — ملابس شبابي في المحلة الكبرى، فرع الشعبية · فرع محب · فرع شارع الجيش.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Tajawal:wght@300;400;500;700&family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="mobile.css">
+<link rel="manifest" href="https://ahmedbebo54133-glitch.github.io/bianko-store/manifest.json">
+<meta name="theme-color" content="#0b1220">
+<link rel="apple-touch-icon" href="https://ahmedbebo54133-glitch.github.io/bianko-store/icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BIANKO STORE">
+<meta property="og:title" content="جاكيتات — BIANKO STORE | المحلة الكبرى">
+<meta property="og:description" content="ملابس شبابي — المحلة الكبرى. اختار القطعة والمقاس واطلب على واتساب.">
+<meta property="og:image" content="https://ahmedbebo54133-glitch.github.io/bianko-store/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://ahmedbebo54133-glitch.github.io/bianko-store/jackets.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="جاكيتات — BIANKO STORE | المحلة الكبرى">
+<meta name="twitter:description" content="ملابس شبابي — المحلة الكبرى. اختار القطعة والمقاس واطلب على واتساب.">
+<meta name="twitter:image" content="https://ahmedbebo54133-glitch.github.io/bianko-store/og-image.png">
+
+<style>
+.auth-wrap{max-width:520px;margin-top:clamp(18px,3vw,28px)}
+.auth-tabs{display:flex;gap:8px;margin-bottom:18px}
+.auth-tab{flex:1;padding:11px 14px;border-radius:12px;border:1px solid rgba(244,242,236,.14);background:rgba(255,255,255,.03);color:#f4f2ec;font:inherit;font-size:14px;cursor:pointer}
+.auth-tab.on{background:rgba(232,193,90,.14);border-color:rgba(232,193,90,.55);color:#f7f2e2}
+.auth-form{display:flex;flex-direction:column;gap:8px}
+.auth-lbl{font-size:12.5px;color:rgba(244,242,236,.62);margin-top:8px}
+.auth-inp{padding:13px 14px;border-radius:12px;border:1px solid rgba(244,242,236,.14);background:rgba(255,255,255,.04);color:#f4f2ec;font:inherit;font-size:15px}
+.auth-inp:focus{outline:none;border-color:rgba(232,193,90,.6)}
+.auth-err{color:#f0a3a3;font-size:13px;margin:6px 0 0}
+.auth-go{margin-top:18px;justify-content:center;width:100%}
+.auth-note{margin-top:22px;font-size:12.5px;color:rgba(244,242,236,.45)}
+.profile-wrap{max-width:560px;margin-top:clamp(18px,3vw,28px)}
+.profile-card{display:flex;align-items:center;gap:14px;padding:18px;border:1px solid rgba(244,242,236,.1);border-radius:18px;background:rgba(255,255,255,.03)}
+.profile-av{width:56px;height:56px;border-radius:50%;background:rgba(232,193,90,.16);border:1px solid rgba(232,193,90,.45);display:grid;place-items:center;font-size:22px;font-weight:700;color:#f7f2e2}
+.profile-id{display:flex;flex-direction:column;gap:4px}
+.profile-id strong{font-size:17px}
+.profile-id span{font-size:13px;color:rgba(244,242,236,.6)}
+.profile-rows{margin-top:16px;border:1px solid rgba(244,242,236,.1);border-radius:18px;overflow:hidden}
+.profile-row{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;font-size:14px;border-bottom:1px solid rgba(244,242,236,.07)}
+.profile-row:last-child{border-bottom:0}
+.profile-row span{color:rgba(244,242,236,.55)}
+.profile-h{margin:22px 0 10px;font-size:16px}
+.profile-empty{padding:18px;border:1px dashed rgba(244,242,236,.14);border-radius:16px;font-size:13.5px;color:rgba(244,242,236,.55)}
+.auth-out{margin-top:20px;width:100%;justify-content:center;border:1px solid rgba(229,72,77,.45);color:#f0a3a3;background:transparent}
+@media (max-width:700px){.auth-wrap,.profile-wrap{max-width:none}}
+</style>
+</head>
+<body>
+
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="index.html" aria-label="BIANKO STORE">
+      <svg class="brand-mark" viewBox="0 0 80 72" aria-hidden="true" focusable="false">
+        <circle cx="40" cy="31" r="33" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 10" opacity=".5"/>
+        <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M26 30 C26 12, 32 6, 40 6 C48 6, 54 12, 54 30"/>
+          <path d="M8 32 C22 39, 58 39, 72 32"/>
+          <path d="M21 24 C28 26.5, 52 26.5, 59 24"/>
+        </g>
+        <path d="M26 47 C31 44, 35.5 47, 40 48.5 C44.5 47, 49 44, 54 47 C52 52.5, 28 52.5, 26 47 Z" fill="currentColor"/>
+      </svg>
+      <span class="brand-word">
+        <span class="brand-name latin">BIANKO</span>
+        <span class="brand-sub latin">STORE</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="روابط الصفحة">
+      <a href="index.html#categories">الأقسام</a>
+      <a href="index.html#offers">العروض</a>
+      <a href="index.html#about">عن المحل</a>
+      <a href="index.html#contact">تواصل</a>
+    </nav>
+      <button class="hdr-user" id="authOpen" type="button" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8.6" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4.8 20c1.2-3.6 3.9-5.4 7.2-5.4s6 1.8 7.2 5.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span class="hdr-user-txt">دخول</span>
+      </button>
+      <a class="hdr-cart" href="cart.html" aria-label="صفحتي">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 8h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8V6.6a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span class="cart-count" id="cartCount" hidden>0</span>
+      </a>
+  </div>
+</header>
+
+
+<main id="top">
+  <section class="pg">
+    <div class="wrap">
+      <a class="pg-back" href="index.html">→ الرئيسية</a>
+      <p class="eyebrow">حسابي</p>
+      <h1 class="pg-title">تسجيل الدخول</h1>
+      <p class="pg-desc">ادخل بحسابك تشوف طلباتك، أو اعمل حساب جديد في ثانية.</p>
+
+      <div class="auth-wrap" id="authWrap">
+        <div class="auth-tabs" role="tablist">
+          <button class="auth-tab on" id="tabLogin" type="button" role="tab">دخول</button>
+          <button class="auth-tab" id="tabSignup" type="button" role="tab">حساب جديد</button>
+        </div>
+
+        <form class="auth-form" id="formLogin" novalidate>
+          <label class="auth-lbl" for="lgEmail">الإيميل</label>
+          <input class="auth-inp" id="lgEmail" type="email" inputmode="email" autocomplete="email" required>
+          <label class="auth-lbl" for="lgPass">الباسورد</label>
+          <input class="auth-inp" id="lgPass" type="password" autocomplete="current-password" required>
+          <p class="auth-err" id="lgErr" hidden></p>
+          <button class="btn btn-solid auth-go" type="submit">دخول</button>
+        </form>
+
+        <form class="auth-form" id="formSignup" novalidate hidden>
+          <label class="auth-lbl" for="suName">الاسم</label>
+          <input class="auth-inp" id="suName" type="text" autocomplete="name" required>
+          <label class="auth-lbl" for="suEmail">الإيميل</label>
+          <input class="auth-inp" id="suEmail" type="email" inputmode="email" autocomplete="email" required>
+          <label class="auth-lbl" for="suPhone">رقم الموبايل</label>
+          <input class="auth-inp" id="suPhone" type="tel" inputmode="tel" autocomplete="tel" required>
+          <label class="auth-lbl" for="suPass">الباسورد</label>
+          <input class="auth-inp" id="suPass" type="password" autocomplete="new-password" required>
+          <p class="auth-err" id="suErr" hidden></p>
+          <button class="btn btn-solid auth-go" type="submit">إنشاء الحساب</button>
+        </form>
+      </div>
+
+      <div class="profile-wrap" id="profileWrap" hidden>
+        <div class="profile-card">
+          <div class="profile-av" id="pfAv">ب</div>
+          <div class="profile-id">
+            <strong id="pfName">—</strong>
+            <span id="pfEmail">—</span>
+          </div>
+        </div>
+        <div class="profile-rows">
+          <div class="profile-row"><span>الاسم</span><strong id="pfName2">—</strong></div>
+          <div class="profile-row"><span>الإيميل</span><strong id="pfEmail2">—</strong></div>
+          <div class="profile-row"><span>الموبايل</span><strong id="pfPhone">—</strong></div>
+        </div>
+        <h2 class="profile-h">طلباتي</h2>
+        <div class="profile-empty" id="pfOrders">مفيش طلبات لسه. أول ما تطلب حاجة هتلاقيها هنا.</div>
+        <button class="btn auth-out" id="btnLogout" type="button">خروج</button>
+      </div>
+
+      <p class="auth-note">بياناتك بتتحفظ على جهازك في النسخة الحالية.</p>
+    </div>
+  </section>
+</main>
+
+
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <div class="ftr-brand">
+      <svg class="ftr-mark" viewBox="0 0 80 72" aria-hidden="true" focusable="false">
+        <circle cx="40" cy="31" r="33" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 10" opacity=".5"/>
+        <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M26 30 C26 12, 32 6, 40 6 C48 6, 54 12, 54 30"/>
+          <path d="M8 32 C22 39, 58 39, 72 32"/>
+          <path d="M21 24 C28 26.5, 52 26.5, 59 24"/>
+        </g>
+        <path d="M26 47 C31 44, 35.5 47, 40 48.5 C44.5 47, 49 44, 54 47 C52 52.5, 28 52.5, 26 47 Z" fill="currentColor"/>
+      </svg>
+      <p>ملابس شبابي — المحلة الكبرى</p>
+    </div>
+    <a class="ftr-phone latin" dir="ltr" href="https://wa.me/201060042643" target="_blank" rel="noopener">01060042643</a>
+    <p class="ftr-copy">© 2026 BIANKO STORE</p>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/201060042643" target="_blank" rel="noopener" aria-label="واتساب"><svg class="ico-wa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3 0-.5l-.7-1.7c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.5.1-.7.4-.3.3-.9 1-.9 2.2 0 1.3.9 2.6 1 2.8.1.2 1.6 2.7 4 3.7 1.9.8 2.3.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3Z"/></svg></a>
+
+<div class="ch" id="ch">
+  <div class="ch-panel" id="chPanel" hidden>
+    <div class="ch-top">
+      <div class="ch-id">
+        <strong>شابلن</strong>
+        <span>مساعد BIANKO</span>
+      </div>
+      <button class="ch-x" id="chClose" type="button" aria-label="إغلاق">×</button>
+    </div>
+    <div class="ch-log" id="chLog" aria-live="polite"></div>
+    <div class="ch-chips" id="chChips"></div>
+    <form class="ch-form" id="chForm" autocomplete="off">
+      <input id="chInput" type="text" placeholder="اكتب سؤالك…" aria-label="سؤالك">
+      <button type="submit" aria-label="إرسال">إرسال</button>
+    </form>
+  </div>
+  <button class="ch-btn" id="chBtn" type="button" aria-expanded="false" aria-controls="chPanel" aria-label="اسأل شابلن عن المحل">
+    <img id="chImg" src="assets/chaplin-01-idle.png" alt="شابلن — مساعد المحل">
+  </button>
+</div>
+
+
+
+<div class="auth" id="auth" hidden>
+  <div class="auth-card" role="dialog" aria-modal="true" aria-label="تسجيل الدخول">
+    <button class="auth-x" id="authClose" type="button" aria-label="إغلاق">×</button>
+    <p class="kicker">حسابك</p>
+    <h2>تسجيل الدخول</h2>
+    <p class="auth-sub">احفظ طلباتك وتابعها في أي وقت.</p>
+    <form class="auth-form" id="authForm">
+      <label class="auth-lbl">رقم الموبايل
+        <input type="tel" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="off">
+      </label>
+      <label class="auth-lbl">كلمة السر
+        <input type="password" placeholder="••••••••" autocomplete="off">
+      </label>
+      <button class="btn btn-solid auth-go" type="submit">دخول</button>
+    </form>
+    <p class="auth-alt">لسه معندكش حساب؟ <span>اطلب من غير حساب</span></p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
+
+<script>
+(function(){
+  var KEY='bianko_user_v1';
+  function read(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
+  function save(u){try{localStorage.setItem(KEY,JSON.stringify(u))}catch(e){}}
+  var tabLogin=document.getElementById('tabLogin'),tabSignup=document.getElementById('tabSignup');
+  var formLogin=document.getElementById('formLogin'),formSignup=document.getElementById('formSignup');
+  var authWrap=document.getElementById('authWrap'),profileWrap=document.getElementById('profileWrap');
+  function showTab(which){
+    var login=which==='login';
+    tabLogin.classList.toggle('on',login); tabSignup.classList.toggle('on',!login);
+    formLogin.hidden=!login; formSignup.hidden=login;
+  }
+  tabLogin.addEventListener('click',function(){showTab('login')});
+  tabSignup.addEventListener('click',function(){showTab('signup')});
+
+  function render(){
+    var u=read();
+    if(!u){ authWrap.hidden=false; profileWrap.hidden=true; return; }
+    authWrap.hidden=true; profileWrap.hidden=false;
+    document.getElementById('pfName').textContent=u.name||'—';
+    document.getElementById('pfName2').textContent=u.name||'—';
+    document.getElementById('pfEmail').textContent=u.email||'—';
+    document.getElementById('pfEmail2').textContent=u.email||'—';
+    document.getElementById('pfPhone').textContent=u.phone||'—';
+    document.getElementById('pfAv').textContent=(u.name||'ب').trim().charAt(0);
+  }
+  function err(id,msg){var e=document.getElementById(id);e.textContent=msg;e.hidden=false}
+  function clearErr(id){var e=document.getElementById(id);e.hidden=true;e.textContent=''}
+
+  formLogin.addEventListener('submit',function(e){
+    e.preventDefault(); clearErr('lgErr');
+    var em=document.getElementById('lgEmail').value.trim(), pw=document.getElementById('lgPass').value;
+    if(!em||!pw){err('lgErr','اكتب الإيميل والباسورد');return}
+    var u=read();
+    if(!u||u.email!==em){err('lgErr','مفيش حساب بالإيميل ده على الجهاز');return}
+    save(u); render();
+  });
+
+  formSignup.addEventListener('submit',function(e){
+    e.preventDefault(); clearErr('suErr');
+    var name=document.getElementById('suName').value.trim();
+    var email=document.getElementById('suEmail').value.trim();
+    var phone=document.getElementById('suPhone').value.trim();
+    var pass=document.getElementById('suPass').value;
+    if(!name||!email||!phone||!pass){err('suErr','كمّل كل الحقول');return}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){err('suErr','الإيميل مش صحيح');return}
+    /* TODO: اربط هنا بالداتابيز (Firebase) بدل الحفظ المحلي */
+    save({name:name,email:email,phone:phone,pass:pass});
+    render();
+  });
+
+  document.getElementById('btnLogout').addEventListener('click',function(){
+    try{localStorage.removeItem(KEY)}catch(e){}
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
