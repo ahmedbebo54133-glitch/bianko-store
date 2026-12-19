@@ -777,3 +777,12 @@ main{padding-bottom:clamp(90px,9vw,130px)}
   .hero{min-height:auto;padding-block:34px 170px}
   .hero h1{font-size:clamp(32px,9vw,44px)}
 }
+
+/* ---------- 6:53: mobile chaplin 110px, full bottom clearance ---------- */
+@media (max-width:700px){
+  .ch-btn{--chw:110px}
+  .ch{bottom:74px}
+  main{padding-bottom:230px}
+  .items{padding-bottom:20px}
+  .ftr{padding-bottom:250px}
+}
