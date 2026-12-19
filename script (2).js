@@ -7,15 +7,15 @@
 /* ---------- صور شابلن ----------
    استبدل الملفات في assets/ بنفس الأسماء فقط، ومش محتاج تعدل الكود. */
 var CHAPLIN = {
-  idle:       'assets/chaplin-01-v3.png',
-  thinking:   'assets/chaplin-02-v3.png',
-  greeting:   'assets/chaplin-03-v3.png',
-  sad:        'assets/chaplin-04-v3.png',
-  surprised:  'assets/chaplin-05-v3.png',
-  explaining: 'assets/chaplin-06-v3.png',
-  annoyed:    'assets/chaplin-07-v3.png',
-  celebrating:'assets/chaplin-08-v3.png',
-  angry:      'assets/chaplin-09-v3.png'
+  idle:       'assets/chaplin-01-v5.png',
+  thinking:   'assets/chaplin-02-v5.png',
+  greeting:   'assets/chaplin-03-v5.png',
+  sad:        'assets/chaplin-04-v5.png',
+  surprised:  'assets/chaplin-05-v5.png',
+  explaining: 'assets/chaplin-06-v5.png',
+  annoyed:    'assets/chaplin-07-v5.png',
+  celebrating:'assets/chaplin-08-v5.png',
+  angry:      'assets/chaplin-09-v5.png'
 };
 
 /* ---------- صور المنتجات ----------
@@ -529,4 +529,93 @@ var CAT_IMG = {
     clearTimeout(timer);
     timer = setTimeout(show, 450);
   }, { passive: true });
+})();
+
+/* ---------- 7:18: clean cards + options sheet ---------- */
+(function(){
+  var st = document.createElement('style');
+  st.textContent =
+    '.item .item-line{display:none!important}' +
+    '.opt-sheet{position:fixed;inset:0;z-index:120;display:none;background:rgba(0,0,0,.66)}' +
+    '.opt-sheet.on{display:flex;align-items:flex-end;justify-content:center}' +
+    '.opt-box{width:100%;max-width:520px;background:#111010;border:1px solid rgba(247,244,238,.12);border-radius:20px 20px 0 0;padding:20px 18px 24px;max-height:84vh;overflow:auto;box-shadow:0 -20px 60px rgba(0,0,0,.7)}' +
+    '.opt-title{font-family:var(--ar-head);font-size:19px;font-weight:700;margin-bottom:2px}' +
+    '.opt-sub{font-size:12.5px;color:rgba(247,244,238,.6);margin-bottom:16px}' +
+    '.opt-lines{display:flex;flex-direction:column;gap:12px}' +
+    '.opt-box .item-lbl{display:block;font-size:11.5px;color:rgba(247,244,238,.5);margin-bottom:8px}' +
+    '.opt-cta{margin-top:20px;width:100%;justify-content:center}' +
+    '@media(min-width:701px){.opt-sheet{align-items:center}.opt-box{border-radius:20px}}';
+  document.head.appendChild(st);
+
+  var sheet = document.createElement('div');
+  sheet.className = 'opt-sheet';
+  sheet.innerHTML = '<div class="opt-box" role="dialog" aria-modal="true">' +
+    '<div class="opt-title"></div><div class="opt-sub">اختار المقاس واللون، وبعدين أضف لصفحتك</div>' +
+    '<div class="opt-lines"></div>' +
+    '<button class="btn btn-solid opt-cta" type="button">أضف لصفحتك</button></div>';
+  document.body.appendChild(sheet);
+  var title = sheet.querySelector('.opt-title');
+  var lines = sheet.querySelector('.opt-lines');
+  var cta = sheet.querySelector('.opt-cta');
+  var current = null;
+
+  function openFor(card) {
+    current = card;
+    title.textContent = card.getAttribute('data-item') || '';
+    lines.innerHTML = '';
+    var src = card.querySelectorAll('.item-line');
+    for (var i = 0; i < src.length; i++) lines.appendChild(src[i].cloneNode(true));
+    var szClone = lines.querySelectorAll('.sz');
+    for (var k = 0; k < szClone.length; k++) {
+      (function(idx){
+        szClone[idx].addEventListener('click', function(){
+          var real = current.querySelectorAll('.sz');
+          if (real[idx]) real[idx].click();
+          var all = lines.querySelectorAll('.sz');
+          for (var m = 0; m < all.length; m++) all[m].classList.remove('on');
+          this.classList.add('on');
+        });
+      })(k);
+    }
+    sheet.classList.add('on');
+  }
+  function hide() { sheet.classList.remove('on'); current = null; }
+  sheet.addEventListener('click', function(e){ if (e.target === sheet) hide(); });
+  cta.addEventListener('click', function(){
+    var card = current;
+    hide();
+    if (!card) return;
+    var add = card.querySelector('[data-add]');
+    if (add) {
+      card.setAttribute('data-pass', '1');
+      add.click();
+    }
+  });
+
+  function bind() {
+    var cards = document.querySelectorAll('.item');
+    for (var i = 0; i < cards.length; i++) {
+      (function(card){
+        if (card.getAttribute('data-sheet') === '1') return;
+        card.setAttribute('data-sheet', '1');
+        var add = card.querySelector('[data-add]');
+        if (!add) return;
+        add.addEventListener('click', function(e){
+          if (card.getAttribute('data-pass') === '1') { card.removeAttribute('data-pass'); return; }
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          openFor(card);
+        }, true);
+      })(cards[i]);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+  else bind();
+  setTimeout(bind, 600);
+})();
+
+/* ---------- chaplin: artwork v5 (thicker outline) + cache-bust ---------- */
+(function(){
+  function setImg(){ var i=document.getElementById('chImg'); if(i){ i.src='assets/chaplin-01-v5.png'; } }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',setImg); } else { setImg(); }
 })();
