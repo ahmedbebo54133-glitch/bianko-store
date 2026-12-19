@@ -1,3 +1,2 @@
-/* chaplin: cream figure + mobile size */
-.ch-btn img{filter:invert(1) sepia(.22) saturate(.5) brightness(1.04) contrast(1.06)}
+/* chaplin: original art, no color filters */
 @media (max-width:700px){ .ch-btn{--chw:110px} }
