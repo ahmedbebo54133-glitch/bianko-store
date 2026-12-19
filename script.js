@@ -731,7 +731,10 @@ var CAT_IMG = {
  function paint(){
   var n=0; try{ n=(JSON.parse(localStorage.getItem('bianko_cart_v1')||'[]')||[]).length }catch(e){}
   var b=document.getElementById('qbCount');
-  if(b){ if(n>0){b.textContent=n;b.hidden=false}else{b.hidden=true} }
+  if(!b) return;
+  var t=String(n);
+  if(b.textContent!==t){ b.textContent=t; }
+  if(n>0){ if(b.hidden) b.hidden=false; } else { if(!b.hidden) b.hidden=true; }
  }
  paint();
  new MutationObserver(paint).observe(document.body,{childList:true,subtree:true});
