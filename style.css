@@ -846,5 +846,14 @@ p,li,.sec-lead,.pg-lead,.item-desc,.card-desc,.hero .lead{line-height:1.85}
 .cart-empty-t{font-size:17px;font-weight:700;color:#ededed;margin-bottom:6px}
 .cart-empty-s{font-size:13.8px;color:rgba(237,237,237,.66);margin-bottom:16px;line-height:1.7}
 
-/* single item in a category: full width, centred */
-.items .item:only-child{grid-column:1/-1;max-width:520px;margin-inline:auto}
+/* category grid: two columns max on desktop, centred */
+.items{grid-template-columns:repeat(2,1fr);max-width:900px;margin-inline:auto}
+.items .item:only-child{grid-column:1/-1}
+@media (min-width:961px){
+  .items .item:only-child{grid-column:auto;max-width:430px;margin-inline:auto}
+}
+@media (max-width:720px){
+  .items{grid-template-columns:1fr;max-width:none}
+}
+/* empty cart: keep Chaplin clear of the empty card */
+.pg-cart .cart-empty{margin-bottom:196px}
