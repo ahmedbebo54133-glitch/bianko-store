@@ -703,10 +703,18 @@ var CAT_IMG = {
  var panel=ch.querySelector('.ch-panel'), btn=ch.querySelector('.ch-btn');
  if(!panel||!btn) return;
  var root=document.createElement('div'); root.id='chopRoot';
- root.appendChild(panel); root.appendChild(btn);
+ root.appendChild(panel);
+ var fresh=btn.cloneNode(true);
+ root.appendChild(fresh);
  document.body.appendChild(root);
  if(ch.parentNode) ch.parentNode.removeChild(ch);
  function sync(){ root.classList.toggle('is-open', !panel.hidden); }
+ fresh.addEventListener('click', function(e){
+  e.preventDefault(); e.stopPropagation();
+  panel.hidden = !panel.hidden;
+  sync();
+  if(!panel.hidden){ var i=panel.querySelector('input'); if(i) window.setTimeout(function(){ try{i.focus({preventScroll:true})}catch(err){i.focus()} },120); }
+ });
  new MutationObserver(sync).observe(panel,{attributes:true,attributeFilter:['hidden']});
  sync();
 })();
