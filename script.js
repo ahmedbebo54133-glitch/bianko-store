@@ -22,22 +22,22 @@ var CHAPLIN = {
    صور مجانية من Unsplash (ترخيص يسمح بالاستخدام التجاري، من غير حقوق).
    مفيش أي لوجو ماركة في أي صورة. المقاس: 800×1000 (webp) — كل الكروت بنفس النسبة. */
 var PRODUCT_IMG = {
-  'تيشيرت سادة': 'https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=800&h=1000&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-30&exp=-6&con=12&sharp=14',
-  'هودي أوفرسايز': 'https://images.unsplash.com/photo-1579572331145-5e53b299c64e?w=800&h=1000&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-30&exp=-6&con=12&sharp=14',
-  'سويت شيرت بطبعة': 'https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?w=800&h=1000&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-30&exp=-6&con=12&sharp=14',
-  'بنطلون كارجو': 'https://images.unsplash.com/photo-1548883354-7622d03aca27?w=800&h=1000&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-30&exp=-6&con=12&sharp=14',
-  'بنطلون قماش': 'https://images.unsplash.com/photo-1493357335960-4583bfa6f8d9?w=800&h=1000&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-30&exp=-6&con=12&sharp=14',
-  'جاكيت جلد': 'https://images.unsplash.com/photo-1727515546577-f7d82a47b51d?w=800&h=1000&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-30&exp=-6&con=12&sharp=14',
-  'جاكيت بومبر': 'https://images.unsplash.com/photo-1727518154538-59e7dc479f8f?w=800&h=1000&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-30&exp=-6&con=12&sharp=14',
-  'جاكيت خفيف': 'https://images.unsplash.com/photo-1727515192207-3dc860bfd773?w=800&h=1000&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-30&exp=-6&con=12&sharp=14',
-  'جاكيت جينز': 'https://images.unsplash.com/photo-1548883354-94bcfe321cbb?w=800&h=1000&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-30&exp=-6&con=12&sharp=14',
-  'حذاء كلاسيك': 'https://images.unsplash.com/photo-1777987601431-8d27d2039cc4?w=800&h=1000&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-30&exp=-6&con=12&sharp=14',
-  'كوتشي رياضي': 'https://images.unsplash.com/photo-1608379743498-ac08f6d022ba?w=800&h=1000&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-30&exp=-6&con=12&sharp=14',
-  'كوتشي مشي': 'https://images.unsplash.com/photo-1608229751021-ed4bd8677753?w=800&h=1000&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-30&exp=-6&con=12&sharp=14',
-  'حزام جلد': 'https://images.unsplash.com/photo-1734383524180-3c6f9b21e8e3?w=800&h=1000&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-30&exp=-6&con=12&sharp=14',
-  'كاب': 'https://images.unsplash.com/photo-1609868656710-4f299e957ec5?w=800&h=1000&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-30&exp=-6&con=12&sharp=14',
-  'كرافتة': 'https://images.unsplash.com/photo-1770061072353-32cc5837c28d?w=800&h=1000&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-30&exp=-6&con=12&sharp=14',
-  'جوارب': 'https://images.unsplash.com/photo-1730447153639-f559d50a91ec?w=800&h=1000&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-30&exp=-6&con=12&sharp=14'
+  'تيشيرت سادة': 'https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=800&h=1000&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-42&exp=-13&con=14&sharp=14',
+  'هودي أوفرسايز': 'https://images.unsplash.com/photo-1579572331145-5e53b299c64e?w=800&h=1000&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-42&exp=-13&con=14&sharp=14',
+  'سويت شيرت بطبعة': 'https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?w=800&h=1000&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-42&exp=-13&con=14&sharp=14',
+  'بنطلون كارجو': 'https://images.unsplash.com/photo-1548883354-7622d03aca27?w=800&h=1000&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-42&exp=-13&con=14&sharp=14',
+  'بنطلون قماش': 'https://images.unsplash.com/photo-1493357335960-4583bfa6f8d9?w=800&h=1000&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-42&exp=-13&con=14&sharp=14',
+  'جاكيت جلد': 'https://images.unsplash.com/photo-1727515546577-f7d82a47b51d?w=800&h=1000&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-42&exp=-13&con=14&sharp=14',
+  'جاكيت بومبر': 'https://images.unsplash.com/photo-1727518154538-59e7dc479f8f?w=800&h=1000&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-42&exp=-13&con=14&sharp=14',
+  'جاكيت خفيف': 'https://images.unsplash.com/photo-1727515192207-3dc860bfd773?w=800&h=1000&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-42&exp=-13&con=14&sharp=14',
+  'جاكيت جينز': 'https://images.unsplash.com/photo-1548883354-94bcfe321cbb?w=800&h=1000&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-42&exp=-13&con=14&sharp=14',
+  'حذاء كلاسيك': 'https://images.unsplash.com/photo-1777987601431-8d27d2039cc4?w=800&h=1000&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-42&exp=-13&con=14&sharp=14',
+  'كوتشي رياضي': 'https://images.unsplash.com/photo-1608379743498-ac08f6d022ba?w=800&h=1000&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-42&exp=-13&con=14&sharp=14',
+  'كوتشي مشي': 'https://images.unsplash.com/photo-1608229751021-ed4bd8677753?w=800&h=1000&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-42&exp=-13&con=14&sharp=14',
+  'حزام جلد': 'https://images.unsplash.com/photo-1734383524180-3c6f9b21e8e3?w=800&h=1000&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-42&exp=-13&con=14&sharp=14',
+  'كاب': 'https://images.unsplash.com/photo-1609868656710-4f299e957ec5?w=800&h=1000&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-42&exp=-13&con=14&sharp=14',
+  'كرافتة': 'https://images.unsplash.com/photo-1770061072353-32cc5837c28d?w=800&h=1000&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-42&exp=-13&con=14&sharp=14',
+  'جوارب': 'https://images.unsplash.com/photo-1730447153639-f559d50a91ec?w=800&h=1000&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-42&exp=-13&con=14&sharp=14'
 };
 
 (function(){
@@ -461,14 +461,14 @@ var PRODUCT_IMG = {
 
 /* صور كروت الأقسام */
 var CAT_IMG = {
-  'shirts.html': 'https://images.unsplash.com/photo-1499971856191-1a420a42b498?w=900&h=560&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-38&exp=-6&con=12&sharp=14',
-  'tshirts.html': 'https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=900&h=560&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-38&exp=-6&con=12&sharp=14',
-  'sweatshirts.html': 'https://images.unsplash.com/photo-1579572331145-5e53b299c64e?w=900&h=560&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-38&exp=-6&con=12&sharp=14',
-  'pants.html': 'https://images.unsplash.com/photo-1548883354-7622d03aca27?w=900&h=560&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-38&exp=-6&con=12&sharp=14',
-  'jackets.html': 'https://images.unsplash.com/photo-1727515192207-3dc860bfd773?w=900&h=560&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-38&exp=-6&con=12&sharp=14',
-  'shoes.html': 'https://images.unsplash.com/photo-1777987601431-8d27d2039cc4?w=900&h=560&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-38&exp=-6&con=12&sharp=14',
-  'sneakers.html': 'https://images.unsplash.com/photo-1608379743498-ac08f6d022ba?w=900&h=560&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-38&exp=-6&con=12&sharp=14',
-  'accessories.html': 'https://images.unsplash.com/photo-1734383524180-3c6f9b21e8e3?w=900&h=560&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-38&exp=-6&con=12&sharp=14',
+  'shirts.html': 'https://images.unsplash.com/photo-1499971856191-1a420a42b498?w=900&h=560&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-46&exp=-13&con=12&sharp=14',
+  'tshirts.html': 'https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=900&h=560&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-46&exp=-13&con=12&sharp=14',
+  'sweatshirts.html': 'https://images.unsplash.com/photo-1579572331145-5e53b299c64e?w=900&h=560&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-46&exp=-13&con=12&sharp=14',
+  'pants.html': 'https://images.unsplash.com/photo-1548883354-7622d03aca27?w=900&h=560&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-46&exp=-13&con=12&sharp=14',
+  'jackets.html': 'https://images.unsplash.com/photo-1727515192207-3dc860bfd773?w=900&h=560&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-46&exp=-13&con=12&sharp=14',
+  'shoes.html': 'https://images.unsplash.com/photo-1777987601431-8d27d2039cc4?w=900&h=560&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-46&exp=-13&con=12&sharp=14',
+  'sneakers.html': 'https://images.unsplash.com/photo-1608379743498-ac08f6d022ba?w=900&h=560&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-46&exp=-13&con=12&sharp=14',
+  'accessories.html': 'https://images.unsplash.com/photo-1734383524180-3c6f9b21e8e3?w=900&h=560&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-46&exp=-13&con=12&sharp=14',
 };
 (function(){
   function applyCatImages(){
@@ -493,43 +493,7 @@ var CAT_IMG = {
   }
 })();
 
-/* ---------- 7:10: floats hide while scrolling, return when idle/up ---------- */
-(function(){
-  var els = [document.querySelector('.ch'), document.querySelector('.wa-float')].filter(Boolean);
-  if (!els.length) return;
-  for (var i = 0; i < els.length; i++) {
-    els[i].style.transition = 'opacity .2s ease, transform .2s ease';
-    els[i].style.willChange = 'opacity, transform';
-  }
-  var lastY = window.pageYOffset || 0, timer = null, isHidden = false;
-  function hide() {
-    if (isHidden) return;
-    isHidden = true;
-    for (var i = 0; i < els.length; i++) {
-      els[i].style.opacity = '0';
-      els[i].style.transform = 'translateY(18px)';
-      els[i].style.pointerEvents = 'none';
-    }
-  }
-  function show() {
-    if (!isHidden) return;
-    isHidden = false;
-    for (var i = 0; i < els.length; i++) {
-      els[i].style.opacity = '1';
-      els[i].style.transform = 'none';
-      els[i].style.pointerEvents = '';
-    }
-  }
-  window.addEventListener('scroll', function () {
-    var y = window.pageYOffset || 0;
-    var dy = y - lastY;
-    lastY = y;
-    if (dy > 6) { hide(); }
-    else if (dy < -6) { show(); }
-    clearTimeout(timer);
-    timer = setTimeout(show, 450);
-  }, { passive: true });
-})();
+/* ---------- floats stay visible at all times (owner: 7:32) ---------- */
 
 /* ---------- 7:18: clean cards + options sheet ---------- */
 (function(){
@@ -614,7 +578,7 @@ var CAT_IMG = {
   setTimeout(bind, 600);
 })();
 
-/* ---------- chaplin: artwork v5 (thicker outline) + cache-bust ---------- */
+/* ---------- chaplin: artwork v5 + cache-bust ---------- */
 (function(){
   function setImg(){ var i=document.getElementById('chImg'); if(i){ i.src='assets/chaplin-01-v5.png'; } }
   if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',setImg); } else { setImg(); }
