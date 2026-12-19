@@ -352,6 +352,8 @@ var CHAPLIN = {
       checkout.disabled = true;
       sendOrder(list).then(function(){
         write([]);
+        var emptyEl = document.getElementById('cartEmpty');
+        if (emptyEl) emptyEl.hidden = true;
         var done = document.getElementById('cartDone');
         if (done) done.hidden = false;
         checkout.hidden = true;
@@ -362,4 +364,41 @@ var CHAPLIN = {
 
   paintBadge();
   renderCart();
+})();
+
+/* ---------- login shell (visual only, no real auth) ---------- */
+(function(){
+  var modal = document.getElementById('auth');
+  if (!modal) return;
+  var openBtn = document.getElementById('authOpen');
+  var closeBtn = document.getElementById('authClose');
+  var form = document.getElementById('authForm');
+  var txt = openBtn ? openBtn.querySelector('.hdr-user-txt') : null;
+  var KEY = 'bianko_user';
+
+  function show(v){
+    modal.hidden = !v;
+    document.documentElement.style.overflow = v ? 'hidden' : '';
+  }
+  function setSignedIn(){
+    var on = false;
+    try { on = localStorage.getItem(KEY) === '1'; } catch(e){}
+    if (on && txt) txt.textContent = 'حسابي';
+  }
+  if (openBtn) openBtn.addEventListener('click', function(){ show(true); });
+  if (closeBtn) closeBtn.addEventListener('click', function(){ show(false); });
+  modal.addEventListener('click', function(e){ if (e.target === modal) show(false); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') show(false); });
+  if (form) form.addEventListener('submit', function(e){
+    e.preventDefault();
+    try { localStorage.setItem(KEY, '1'); } catch(err){}
+    show(false);
+    if (txt) txt.textContent = 'حسابي';
+    var t = document.querySelector('.toast');
+    if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); }
+    t.textContent = 'أهلاً بيك في BIANKO STORE';
+    requestAnimationFrame(function(){ t.classList.add('on'); });
+    setTimeout(function(){ t.classList.remove('on'); }, 1900);
+  });
+  setSignedIn();
 })();

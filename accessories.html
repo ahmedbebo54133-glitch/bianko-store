@@ -35,6 +35,10 @@
       <a href="index.html#about">عن المحل</a>
       <a href="index.html#contact">تواصل</a>
     </nav>
+      <button class="hdr-user" id="authOpen" type="button" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8.6" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4.8 20c1.2-3.6 3.9-5.4 7.2-5.4s6 1.8 7.2 5.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span class="hdr-user-txt">دخول</span>
+      </button>
       <a class="hdr-cart" href="cart.html" aria-label="صفحتي">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 8h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8V6.6a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
         <span class="cart-count" id="cartCount" hidden>0</span>
@@ -136,6 +140,26 @@
   </button>
 </div>
 
+
+
+<div class="auth" id="auth" hidden>
+  <div class="auth-card" role="dialog" aria-modal="true" aria-label="تسجيل الدخول">
+    <button class="auth-x" id="authClose" type="button" aria-label="إغلاق">×</button>
+    <p class="kicker">حسابك</p>
+    <h2>تسجيل الدخول</h2>
+    <p class="auth-sub">احفظ طلباتك وتابعها في أي وقت.</p>
+    <form class="auth-form" id="authForm">
+      <label class="auth-lbl">رقم الموبايل
+        <input type="tel" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="off">
+      </label>
+      <label class="auth-lbl">كلمة السر
+        <input type="password" placeholder="••••••••" autocomplete="off">
+      </label>
+      <button class="btn btn-solid auth-go" type="submit">دخول</button>
+    </form>
+    <p class="auth-alt">لسه معندكش حساب؟ <span>اطلب من غير حساب</span></p>
+  </div>
+</div>
 
 <script src="script.js"></script>
 </body>
