@@ -361,9 +361,11 @@ var PRODUCT_IMG = {
  }
 
  // add to cart from category pages
- var cards = document.querySelectorAll('.item');
+ function bindCards(){
+ var cards = document.querySelectorAll('.item:not([data-bound])');
  for (var i = 0; i < cards.length; i++) {
  (function(card){
+ card.setAttribute('data-bound','1');
  var btns = card.querySelectorAll('.sz');
  for (var k = 0; k < btns.length; k++) {
  btns[k].addEventListener('click', function(){
@@ -392,6 +394,9 @@ var PRODUCT_IMG = {
  })(cards[i]);
  }
 
+ }
+ bindCards();
+ window.BIANKO_BIND_CARDS = bindCards;
  // cart page
  function renderCart(){
  var list = read();
@@ -456,20 +461,37 @@ var PRODUCT_IMG = {
  }
 
  var checkout = document.getElementById('cartCheckout');
+ var doneBox = document.getElementById('cartDone');
+ function showDone(){
+ var emptyEl = document.getElementById('cartEmpty');
+ if (emptyEl) emptyEl.hidden = true;
+ if (doneBox) doneBox.hidden = false;
+ if (checkout) checkout.hidden = true;
+ var sumEl = document.getElementById('cartSum');
+ if (sumEl) sumEl.hidden = true;
+ var listEl = document.getElementById('cartList');
+ if (listEl) listEl.innerHTML = '';
+ }
  if (checkout) {
  checkout.addEventListener('click', function(){
  var list = read();
  if (!list.length) return;
  checkout.disabled = true;
- sendOrder(list).then(function(){
- write([]);
- var emptyEl = document.getElementById('cartEmpty');
- if (emptyEl) emptyEl.hidden = true;
- var done = document.getElementById('cartDone');
- if (done) done.hidden = false;
- checkout.hidden = true;
- toast('تم إرسال طلبك');
- });
+ var btnText = checkout.textContent;
+ checkout.textContent = 'بنبعت الطلب...';
+ var finish = function(res){
+ checkout.disabled = false;
+ checkout.textContent = btnText;
+ if (res && res.ok) { write([]); showDone(); toast('تم إرسال طلبك'); return; }
+ if (res && res.needLogin) return;
+ if (res && res.needProfile) { toast('كمّل بيانات حسابك الأول'); location.href = 'login.html?next=cart.html'; return; }
+ toast('مش قادرين نبعت الطلب دلوقتي، جرّب تاني');
+ };
+ if (typeof window.BIANKO_ORDER === 'function') {
+ window.BIANKO_ORDER(list).then(finish).catch(function(){ finish(null); });
+ } else {
+ finish(null);
+ }
  });
  }
 
@@ -690,4 +712,15 @@ var CAT_IMG = {
  paint();
  new MutationObserver(paint).observe(document.body,{childList:true,subtree:true});
  window.addEventListener('storage',paint);
+})();
+
+/* ---------- المنتجات والطلبات من Firestore ---------- */
+(function(){
+ var f = (location.pathname.split('/').pop() || 'index.html');
+ var cats = ['jackets','pants','shirts','shoes','sneakers','sweatshirts','tshirts','accessories'];
+ var isCat = false;
+ for (var i = 0; i < cats.length; i++) { if (f === cats[i] + '.html') isCat = true; }
+ if (isCat || f === 'cart.html') {
+ try { import('./shop.js').catch(function(){}); } catch (e) {}
+ }
 })();
