@@ -7,15 +7,15 @@
 /* ---------- صور شابلن ----------
    استبدل الملفات في assets/ بنفس الأسماء فقط، ومش محتاج تعدل الكود. */
 var CHAPLIN = {
-  idle:       'assets/chaplin-01-v2.png',
-  thinking:   'assets/chaplin-02-v2.png',
-  greeting:   'assets/chaplin-03-v2.png',
-  sad:        'assets/chaplin-04-v2.png',
-  surprised:  'assets/chaplin-05-v2.png',
-  explaining: 'assets/chaplin-06-v2.png',
-  annoyed:    'assets/chaplin-07-v2.png',
-  celebrating:'assets/chaplin-08-v2.png',
-  angry:      'assets/chaplin-09-v2.png'
+  idle:       'assets/chaplin-01-v3.png',
+  thinking:   'assets/chaplin-02-v3.png',
+  greeting:   'assets/chaplin-03-v3.png',
+  sad:        'assets/chaplin-04-v3.png',
+  surprised:  'assets/chaplin-05-v3.png',
+  explaining: 'assets/chaplin-06-v3.png',
+  annoyed:    'assets/chaplin-07-v3.png',
+  celebrating:'assets/chaplin-08-v3.png',
+  angry:      'assets/chaplin-09-v3.png'
 };
 
 /* ---------- صور المنتجات ----------
@@ -491,4 +491,42 @@ var CAT_IMG = {
   } else {
     applyCatImages();
   }
+})();
+
+/* ---------- 7:10: floats hide while scrolling, return when idle/up ---------- */
+(function(){
+  var els = [document.querySelector('.ch'), document.querySelector('.wa-float')].filter(Boolean);
+  if (!els.length) return;
+  for (var i = 0; i < els.length; i++) {
+    els[i].style.transition = 'opacity .2s ease, transform .2s ease';
+    els[i].style.willChange = 'opacity, transform';
+  }
+  var lastY = window.pageYOffset || 0, timer = null, isHidden = false;
+  function hide() {
+    if (isHidden) return;
+    isHidden = true;
+    for (var i = 0; i < els.length; i++) {
+      els[i].style.opacity = '0';
+      els[i].style.transform = 'translateY(18px)';
+      els[i].style.pointerEvents = 'none';
+    }
+  }
+  function show() {
+    if (!isHidden) return;
+    isHidden = false;
+    for (var i = 0; i < els.length; i++) {
+      els[i].style.opacity = '1';
+      els[i].style.transform = 'none';
+      els[i].style.pointerEvents = '';
+    }
+  }
+  window.addEventListener('scroll', function () {
+    var y = window.pageYOffset || 0;
+    var dy = y - lastY;
+    lastY = y;
+    if (dy > 6) { hide(); }
+    else if (dy < -6) { show(); }
+    clearTimeout(timer);
+    timer = setTimeout(show, 450);
+  }, { passive: true });
 })();
