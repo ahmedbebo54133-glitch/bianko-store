@@ -107,6 +107,9 @@ var PRODUCT_IMG = {
  var btn = document.getElementById('chBtn');
  var img = document.getElementById('chImg');
  var panel = document.getElementById('chPanel');
+ if (panel && window.innerWidth <= 700 && panel.parentElement !== document.body) {
+ document.body.appendChild(panel);
+ }
  var log = document.getElementById('chLog');
  var chipsBox = document.getElementById('chChips');
  var form = document.getElementById('chForm');
@@ -243,6 +246,17 @@ var PRODUCT_IMG = {
  });
 
  var greeted = false;
+ var scrim = null;
+ function showScrim() {
+ if (!scrim) {
+ scrim = document.createElement('div');
+ scrim.className = 'ch-scrim';
+ scrim.addEventListener('click', function () { closePanel(); });
+ document.body.appendChild(scrim);
+ }
+ scrim.classList.add('on');
+ }
+ function hideScrim() { if (scrim) scrim.classList.remove('on'); }
  var lockY = 0;
  function lockBody() {
  lockY = window.pageYOffset || document.documentElement.scrollTop || 0;
@@ -265,6 +279,7 @@ var PRODUCT_IMG = {
  function openPanel() {
  panel.hidden = false;
  lockBody();
+ showScrim();
  btn.setAttribute('aria-expanded', 'true');
  pose('greeting', 2200);
  if (!greeted) {
@@ -276,6 +291,7 @@ var PRODUCT_IMG = {
  function closePanel() {
  panel.hidden = true;
  unlockBody();
+ hideScrim();
  btn.setAttribute('aria-expanded', 'false');
  pose('idle');
  }
