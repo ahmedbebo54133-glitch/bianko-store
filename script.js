@@ -629,3 +629,84 @@ var CAT_IMG = {
  else bind();
  setTimeout(bind, 600);
 })();
+
+/* ---------- شيت المقاسات والألوان v2: اطلب → مقاس + لون → السلة ---------- */
+(function(){
+ var KEY='bianko_cart_v1';
+ function read(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+ function write(l){try{localStorage.setItem(KEY,JSON.stringify(l))}catch(e){} paint()}
+ function paint(){var n=read().length,b=document.getElementById('cartCount');if(!b)return;if(n>0){b.textContent=n;b.hidden=false}else{b.hidden=true}}
+ function toast(m){var t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t)}
+  t.textContent=m;requestAnimationFrame(function(){t.classList.add('on')});setTimeout(function(){t.classList.remove('on')},1900)}
+
+ var old=document.querySelectorAll('.opt-sheet');for(var o=0;o<old.length;o++)old[o].remove();
+
+ var st=document.createElement('style');
+ st.textContent='.opt2{position:fixed;inset:0;z-index:120;display:none;background:rgba(7,11,18,.72)}'+
+ '.opt2.on{display:flex;align-items:flex-end;justify-content:center}'+
+ '.opt2 .opt-box{width:100%;max-width:520px;background:#0b1220;border:1px solid rgba(244,242,236,.12);border-radius:20px 20px 0 0;padding:20px 18px 24px;max-height:84vh;overflow:auto}'+
+ '.opt2 .opt-title{font-family:var(--ar-head);font-size:19px;font-weight:700}'+
+ '.opt2 .opt-sub{font-size:12.5px;color:rgba(244,242,236,.6);margin:2px 0 16px}'+
+ '.opt2 .opt-grp{margin-bottom:16px}'+
+ '.opt2 .item-lbl{display:block;font-size:11.5px;color:rgba(244,242,236,.5);margin-bottom:8px}'+
+ '.opt2 .opt-row{display:flex;flex-wrap:wrap;gap:8px}'+
+ '.opt2 .o-sz,.opt2 .o-cl{min-width:46px;padding:9px 12px;border-radius:11px;border:1px solid rgba(244,242,236,.16);background:rgba(255,255,255,.03);color:#f4f2ec;font:inherit;font-size:13.5px;cursor:pointer}'+
+ '.opt2 .o-sz.on,.opt2 .o-cl.on{background:rgba(232,193,90,.14);border-color:rgba(232,193,90,.6);color:#f7f2e2}'+
+ '.opt2 .opt-cta{width:100%;justify-content:center;margin-top:6px}'+
+ '.opt2 .opt-cta[disabled]{opacity:.45}'+
+ '@media(min-width:701px){.opt2{align-items:center}.opt2 .opt-box{border-radius:20px}}';
+ document.head.appendChild(st);
+
+ var sheet=document.createElement('div');
+ sheet.className='opt-sheet opt2';
+ sheet.innerHTML='<div class="opt-box"><div class="opt-title"></div><div class="opt-sub">اختار المقاس واللون الأول</div>'+
+ '<div class="opt-grp"><span class="item-lbl">المقاس</span><div class="opt-row o-sizes"></div></div>'+
+ '<div class="opt-grp"><span class="item-lbl">اللون</span><div class="opt-row o-colors"></div></div>'+
+ '<button class="btn btn-solid opt-cta" type="button" disabled>أضف لصفحتك</button></div>';
+ document.body.appendChild(sheet);
+ var title=sheet.querySelector('.opt-title'),szBox=sheet.querySelector('.o-sizes'),clBox=sheet.querySelector('.o-colors'),cta=sheet.querySelector('.opt-cta');
+ var card=null,size='',color='';
+
+ function open(c){
+  card=c;size='';color='';
+  title.textContent=c.getAttribute('data-item')||'';
+  szBox.innerHTML='';clBox.innerHTML='';
+  var szs=c.querySelectorAll('.sz');
+  for(var i=0;i<szs.length;i++){(function(v){var b=document.createElement('button');b.type='button';b.className='o-sz';b.textContent=v;b.onclick=function(){size=v;for(var k=0;k<szBox.children.length;k++)szBox.children[k].classList.remove('on');b.classList.add('on');cta.disabled=!(size&&color)};szBox.appendChild(b)})(szs[i].getAttribute('data-sz'))}
+  var cls=c.querySelectorAll('.cl');
+  for(var j=0;j<cls.length;j++){(function(v){var b=document.createElement('button');b.type='button';b.className='o-cl';b.textContent=v;b.onclick=function(){color=v;for(var k=0;k<clBox.children.length;k++)clBox.children[k].classList.remove('on');b.classList.add('on');cta.disabled=!(size&&color)};clBox.appendChild(b)})(cls[j].textContent.trim())}
+  cta.disabled=true;
+  sheet.classList.add('on');
+ }
+ function close(){sheet.classList.remove('on');card=null}
+ sheet.addEventListener('click',function(e){if(e.target===sheet)close()});
+ cta.addEventListener('click',function(){
+  if(!card||!size||!color)return;
+  var name=card.getAttribute('data-item')||'',cat=card.getAttribute('data-cat')||'';
+  var list=read(),dup=false;
+  for(var i=0;i<list.length;i++){if(list[i].name===name&&list[i].size===size&&(list[i].color||'')===color)dup=true}
+  if(dup){toast('القطعة دي مضافة بالفعل');close();return}
+  list.push({name:name,cat:cat+' — '+color,size:size,color:color});write(list);
+  var real=card.querySelectorAll('.sz');
+  for(var k=0;k<real.length;k++){if(real[k].getAttribute('data-sz')===size)real[k].classList.add('on');else real[k].classList.remove('on')}
+  toast('تمت الإضافة إلى صفحتك');close();
+ });
+
+ document.addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('[data-add]'):null;
+  if(!b)return;var c=b.closest('.item');if(!c)return;
+  e.preventDefault();e.stopPropagation();open(c);
+ },true);
+
+ /* لوجو المحل: الملف الأصلي من عندهم */
+ var marks=document.querySelectorAll('.brand-mark,.ftr-mark');
+ for(var m=0;m<marks.length;m++){
+  var lg=document.createElement('img');
+  lg.src='assets/bianko-emblem.png';lg.alt='BIANKO STORE';lg.className='brand-img';
+  marks[m].innerHTML='';marks[m].appendChild(lg);
+ }
+
+ /* شابلن تحت الكروت في صفحات الأقسام */
+ var items=document.querySelector('.items'),ch=document.querySelector('.ch');
+ if(items&&ch&&ch.parentNode){document.body.classList.add('pg-cat');items.parentNode.insertBefore(ch,items.nextSibling)}
+})();

@@ -888,3 +888,13 @@ p,li,.sec-lead,.pg-lead,.item-desc,.card-desc,.hero .lead{line-height:1.85}
 @media (max-width:700px){
  body.chat-open .ch{z-index:96}
 }
+
+/* ---------- لوجو المحل الأصلي (ملف بيانكو نفسه) ---------- */
+.brand{gap:10px}
+.brand-img{height:34px;width:auto;display:block}
+.ftr-mark .brand-img{height:30px}
+.ftr-logo .brand-img{height:30px}
+
+/* ---------- شابلن تحت الكروت في صفحات الأقسام (مش فوق صورة المنتج) ---------- */
+body.pg-cat .ch{position:static;inset:auto;margin:26px auto 6px;width:100%;align-items:center}
+body.pg-cat .ch-btn{align-self:center;--chh:clamp(104px,24vw,126px)}
