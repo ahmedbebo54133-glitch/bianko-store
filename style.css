@@ -4,17 +4,17 @@
    ============================================================ */
 
 :root{
-  --bg:#070606;
-  --bg-soft:#0b0a09;
-  --surface:#111010;
-  --surface-2:#171514;
-  --line:rgba(247,244,238,.09);
-  --line-2:rgba(247,244,238,.16);
-  --line-3:rgba(247,244,238,.26);
-  --text:#f7f4ee;
+  --bg:#050505;
+  --bg-soft:#080808;
+  --surface:#0a0a0a;
+  --surface-2:#0f0f0f;
+  --line:rgba(247,244,238,.055);
+  --line-2:rgba(247,244,238,.10);
+  --line-3:rgba(247,244,238,.20);
+  --text:#fffdf9;
   --gold:#a81c22;
-  --muted:rgba(247,244,238,.62);
-  --muted-2:rgba(247,244,238,.42);
+  --muted:rgba(247,244,238,.56);
+  --muted-2:rgba(247,244,238,.36);
   --ar:"Tajawal", system-ui, -apple-system, "Segoe UI", sans-serif;
   --ar-head:"Almarai", "Tajawal", system-ui, sans-serif;
   --latin:"Manrope", "Helvetica Neue", Arial, sans-serif;
@@ -787,7 +787,11 @@ main{padding-bottom:clamp(90px,9vw,130px)}
   .ftr{padding-bottom:250px}
 }
 
-/* ---------- 7:31: chaplin visible on black + section anchor offset ---------- */
-.ch-btn img{filter:drop-shadow(0 0 14px rgba(247,244,238,.30)) drop-shadow(0 0 34px rgba(247,244,238,.12))}
+/* ---------- 7:34: chaplin clearly visible on black ---------- */
+.ch-btn img{filter:drop-shadow(0 0 14px rgba(247,244,238,.30)) drop-shadow(0 0 36px rgba(247,244,238,.13))}
+/* ---------- 7:34: section anchors clear the sticky header ---------- */
 section[id]{scroll-margin-top:92px}
-@media (max-width:720px){ section[id]{scroll-margin-top:76px} }
+@media (max-width:720px){section[id]{scroll-margin-top:76px}}
+/* ---------- 7:34: deeper dark, hairline cards ---------- */
+.card,.item,.contact,.pg-note{border-color:rgba(247,244,238,.055)}
+.hdr.is-stuck{background:rgba(5,5,5,.92)}
