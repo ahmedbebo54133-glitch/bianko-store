@@ -786,3 +786,8 @@ main{padding-bottom:clamp(90px,9vw,130px)}
   .items{padding-bottom:20px}
   .ftr{padding-bottom:250px}
 }
+
+/* ---------- 7:31: chaplin visible on black + section anchor offset ---------- */
+.ch-btn img{filter:drop-shadow(0 0 14px rgba(247,244,238,.30)) drop-shadow(0 0 34px rgba(247,244,238,.12))}
+section[id]{scroll-margin-top:92px}
+@media (max-width:720px){ section[id]{scroll-margin-top:76px} }

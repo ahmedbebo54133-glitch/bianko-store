@@ -7,15 +7,15 @@
 /* ---------- صور شابلن ----------
    استبدل الملفات في assets/ بنفس الأسماء فقط، ومش محتاج تعدل الكود. */
 var CHAPLIN = {
-  idle:       'assets/chaplin-01-v4.png',
-  thinking:   'assets/chaplin-02-v4.png',
-  greeting:   'assets/chaplin-03-v4.png',
-  sad:        'assets/chaplin-04-v4.png',
-  surprised:  'assets/chaplin-05-v4.png',
-  explaining: 'assets/chaplin-06-v4.png',
-  annoyed:    'assets/chaplin-07-v4.png',
-  celebrating:'assets/chaplin-08-v4.png',
-  angry:      'assets/chaplin-09-v4.png'
+  idle:       'assets/chaplin-01-v5.png',
+  thinking:   'assets/chaplin-02-v5.png',
+  greeting:   'assets/chaplin-03-v5.png',
+  sad:        'assets/chaplin-04-v5.png',
+  surprised:  'assets/chaplin-05-v5.png',
+  explaining: 'assets/chaplin-06-v5.png',
+  annoyed:    'assets/chaplin-07-v5.png',
+  celebrating:'assets/chaplin-08-v5.png',
+  angry:      'assets/chaplin-09-v5.png'
 };
 
 /* ---------- صور المنتجات ----------
@@ -612,4 +612,10 @@ var CAT_IMG = {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
   else bind();
   setTimeout(bind, 600);
+})();
+
+/* ---------- chaplin: artwork v5 (thicker outline) + cache-bust ---------- */
+(function(){
+  function setImg(){ var i=document.getElementById('chImg'); if(i){ i.src='assets/chaplin-01-v5.png'; } }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',setImg); } else { setImg(); }
 })();
