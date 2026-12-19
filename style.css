@@ -714,3 +714,23 @@ main{padding-bottom:clamp(90px,9vw,130px)}
   .hero-grid{align-items:start}
   .hero-media{max-height:calc(100vh - 430px)}
 }
+
+/* ---------- 6:35: 2 per row, category images, bigger chaplin ---------- */
+.cards{grid-template-columns:repeat(2,1fr)}
+.items{grid-template-columns:repeat(2,1fr)}
+.card-img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border-radius:14px;border:1px solid var(--line);background:linear-gradient(180deg,#141210,#0d0c0b);margin-bottom:14px}
+.ch-btn{--chw:160px}
+.ch-btn img{width:var(--chw);height:auto;filter:none}
+.ch-btn::before{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:calc(var(--chw)*.74);height:11px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.9),rgba(0,0,0,0) 72%);filter:blur(3px)}
+.hero-media{max-height:max(200px, calc(100vh - 470px))}
+@media (min-width:1080px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:720px){
+  .cards{gap:10px}
+  .card{padding:12px 12px 14px}
+  .card-img{border-radius:10px;margin-bottom:10px}
+  .card-title{font-size:16px}
+  .card-desc{font-size:11.5px;line-height:1.6}
+  .items{gap:10px}
+  .item{padding:14px}
+  .ch-btn{--chw:115px}
+}

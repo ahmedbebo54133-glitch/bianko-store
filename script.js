@@ -479,3 +479,37 @@ var PRODUCT_IMG_OFF = {
   });
   setSignedIn();
 })();
+
+/* صور كروت الأقسام */
+var CAT_IMG = {
+  'shirts.html': 'https://images.unsplash.com/photo-1499971856191-1a420a42b498?w=900&h=560&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-38&exp=-6&con=12&sharp=14',
+  'tshirts.html': 'https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=900&h=560&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-38&exp=-6&con=12&sharp=14',
+  'sweatshirts.html': 'https://images.unsplash.com/photo-1579572331145-5e53b299c64e?w=900&h=560&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-38&exp=-6&con=12&sharp=14',
+  'pants.html': 'https://images.unsplash.com/photo-1548883354-7622d03aca27?w=900&h=560&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-38&exp=-6&con=12&sharp=14',
+  'jackets.html': 'https://images.unsplash.com/photo-1727515192207-3dc860bfd773?w=900&h=560&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-38&exp=-6&con=12&sharp=14',
+  'shoes.html': 'https://images.unsplash.com/photo-1777987601431-8d27d2039cc4?w=900&h=560&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-38&exp=-6&con=12&sharp=14',
+  'sneakers.html': 'https://images.unsplash.com/photo-1608379743498-ac08f6d022ba?w=900&h=560&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-38&exp=-6&con=12&sharp=14',
+  'accessories.html': 'https://images.unsplash.com/photo-1734383524180-3c6f9b21e8e3?w=900&h=560&fit=crop&crop=entropy&q=72&fm=webp&auto=format&sat=-38&exp=-6&con=12&sharp=14',
+};
+(function(){
+  function applyCatImages(){
+    var cards = document.querySelectorAll('.cards .card[href]');
+    for (var i = 0; i < cards.length; i++) {
+      var href = cards[i].getAttribute('href');
+      var src = CAT_IMG[href];
+      if (!src || cards[i].querySelector('.card-img')) continue;
+      var img = document.createElement('img');
+      img.className = 'card-img';
+      img.src = src;
+      img.alt = '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      cards[i].insertBefore(img, cards[i].firstChild);
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyCatImages);
+  } else {
+    applyCatImages();
+  }
+})();
