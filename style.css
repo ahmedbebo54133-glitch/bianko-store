@@ -573,7 +573,7 @@ h2{
  width:36px;height:36px;color:var(--muted);cursor:pointer;font-size:16px;line-height:1;
  transition:.2s var(--ease);
 }
-.cart-del:hover{border-color:rgba(255,120,120,.5);color:#ff9b9b}
+.cart-del:hover{border-color:rgba(229,72,77,.5);color:#E5484D}
 .cart-empty{
  margin-top:clamp(24px,3.4vw,38px);border:1px dashed var(--line-2);border-radius:18px;
  padding:34px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;
@@ -743,11 +743,11 @@ main{padding-bottom:clamp(90px,9vw,130px)}
 .branches li b{color:var(--text);font-weight:600}
 
 /* ---------- 6:41: brand red identity ---------- */
-:root{--red:#e8c15a;--red-hi:#c62a31}
-.btn-solid{background:var(--red);color:#fff;border-color:var(--red)}
+:root{--red:#e8c15a;--red-hi:#f2d27c}
+.btn-solid{background:var(--red);color:#0a0f18;border-color:var(--red)}
 .btn-solid:hover{background:var(--red-hi);border-color:var(--red-hi)}
 .brand-mark,.ftr-mark{color:#f2d27c}
-.kicker,.eyebrow{color:#b8353b}
+.kicker,.eyebrow{color:#e8c15a}
 .card-img{border-color:rgba(255,255,255,.08)}
 
 /* ---------- chaplin: cream figure via inversion (sharp on dark) ---------- */
