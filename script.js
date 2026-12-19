@@ -21,7 +21,8 @@ var CHAPLIN = {
 /* ---------- صور المنتجات ----------
    صور مجانية من Unsplash (ترخيص يسمح بالاستخدام التجاري، من غير حقوق).
    مفيش أي لوجو ماركة في أي صورة. المقاس: 800×1000 (webp) — كل الكروت بنفس النسبة. */
-var PRODUCT_IMG = {
+var PRODUCT_IMG = {}; /* مؤقتًا: الصور متشالة لحد ما نختار مجموعة استوديو داكنة بدون لوجوهات */
+var PRODUCT_IMG_OFF = {
   'قميص كلاسيك': 'https://images.unsplash.com/photo-1668656690099-49987f3425f8?w=800&h=1000&fit=crop&crop=faces,entropy&q=72&fm=webp&auto=format',
   'قميص كاجوال': 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=800&h=1000&fit=crop&crop=faces,entropy&q=72&fm=webp&auto=format',
   'قميص مقلم': 'https://images.unsplash.com/photo-1603984103828-0301b174469d?w=800&h=1000&fit=crop&crop=faces,entropy&q=72&fm=webp&auto=format',

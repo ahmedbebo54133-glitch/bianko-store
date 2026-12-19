@@ -705,3 +705,12 @@ main{padding-bottom:clamp(90px,9vw,130px)}
   .item-img{border-radius:12px;margin-bottom:14px}
   .cart-thumb{width:46px;height:58px}
 }
+
+/* ---------- chaplin: no disc, clear of hero (6:27 directive) ---------- */
+.ch-btn::before{content:none;display:none}
+.ch-btn img{filter:drop-shadow(0 10px 22px rgba(0,0,0,.9))}
+@media (min-width:961px){
+  .hero{padding-bottom:clamp(150px,16vh,220px)}
+  .hero-grid{align-items:start}
+  .hero-media{max-height:calc(100vh - 430px)}
+}
