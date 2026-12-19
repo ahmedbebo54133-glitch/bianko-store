@@ -595,3 +595,15 @@ h2{
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 
 [hidden]{display:none !important}
+
+.cart-done{
+  margin-top:clamp(26px,3.6vw,42px);border:1px solid rgba(120,220,150,.32);
+  background:rgba(120,220,150,.06);border-radius:20px;padding:clamp(20px,3vw,26px);
+  display:flex;align-items:flex-start;gap:14px;
+}
+.cart-done-mark{
+  flex:none;width:30px;height:30px;border-radius:999px;display:grid;place-items:center;
+  background:rgba(120,220,150,.16);color:#8ee0a8;font-size:15px;font-weight:800;
+}
+.cart-done strong{display:block;font-family:var(--ar-head);font-size:16.5px;font-weight:700;color:#e9f7ee}
+.cart-done p{margin-top:6px;font-size:13px;color:rgba(233,247,238,.62);line-height:1.7}

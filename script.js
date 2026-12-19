@@ -329,14 +329,34 @@ var CHAPLIN = {
     if (foot) foot.hidden = list.length === 0;
   }
 
+  // Set these when the shop's Telegram bot is ready: sending then works with no other change.
+  var TELEGRAM = { token: '', chatId: '' };
+
+  function sendOrder(list){
+    var text = orderText(list);
+    if (TELEGRAM.token && TELEGRAM.chatId) {
+      return fetch('https://api.telegram.org/bot' + TELEGRAM.token + '/sendMessage', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: TELEGRAM.chatId, text: text })
+      }).then(function(r){ return r.ok; }).catch(function(){ return false; });
+    }
+    return Promise.resolve(false); // demo mode: no bot configured yet
+  }
+
   var checkout = document.getElementById('cartCheckout');
   if (checkout) {
     checkout.addEventListener('click', function(){
       var list = read();
       if (!list.length) return;
-      var text = orderText(list);
-      window.open('https://t.me/share/url?url=' + encodeURIComponent(location.origin + '/bianko-store/') +
-                  '&text=' + encodeURIComponent(text), '_blank', 'noopener');
+      checkout.disabled = true;
+      sendOrder(list).then(function(){
+        write([]);
+        var done = document.getElementById('cartDone');
+        if (done) done.hidden = false;
+        checkout.hidden = true;
+        toast('تم إرسال طلبك');
+      });
     });
   }
 
