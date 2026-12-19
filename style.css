@@ -416,6 +416,7 @@ h2{
   .contact{padding:24px 20px;border-radius:22px}
   .phone{font-size:30px}
   .ftr-in{flex-direction:column;align-items:flex-start;gap:12px}
+  .ftr{padding-bottom:150px}
   .wa-float{width:48px;height:48px;inset-inline-end:12px;bottom:14px}
   .ch{inset-inline-start:8px;bottom:10px}
   .ch-btn img{height:clamp(92px,23vw,112px)}
