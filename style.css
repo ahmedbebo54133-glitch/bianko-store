@@ -572,8 +572,8 @@ h2{
 .cart-empty p{color:var(--muted);font-size:14.5px}
 .cart-foot{
   margin-top:clamp(26px,3.6vw,42px);border:1px solid var(--line);border-radius:20px;
-  padding:clamp(20px,3vw,28px);display:flex;flex-wrap:wrap;align-items:center;
-  justify-content:space-between;gap:16px;background:rgba(255,255,255,.015);
+  padding:clamp(20px,3vw,28px);display:flex;flex-direction:column;
+  align-items:flex-start;gap:16px;background:rgba(255,255,255,.015);
 }
 .cart-hint{font-size:13.5px;color:var(--muted);max-width:46ch;line-height:1.8}
 .cart-checkout{padding:15px 30px;font-size:15px}
