@@ -7,9 +7,15 @@
 /* ---------- صور شابلن ----------
    استبدل الملفات في assets/ بنفس الأسماء فقط، ومش محتاج تعدل الكود. */
 var CHAPLIN = {
-  idle:  'assets/chaplin-1.png',
-  open:  'assets/chaplin-2.png',
-  talk:  'assets/chaplin-3.png'
+  idle:       'assets/chaplin-01-idle.png',
+  thinking:   'assets/chaplin-02-thinking.png',
+  greeting:   'assets/chaplin-03-greeting.png',
+  sad:        'assets/chaplin-04-sad.png',
+  surprised:  'assets/chaplin-05-surprised.png',
+  explaining: 'assets/chaplin-06-explaining.png',
+  annoyed:    'assets/chaplin-07-annoyed.png',
+  celebrating:'assets/chaplin-08-celebrating.png',
+  angry:      'assets/chaplin-09-angry.png'
 };
 
 (function () {
@@ -57,11 +63,15 @@ var CHAPLIN = {
     var im = new Image(); im.src = CHAPLIN[k];
   });
 
-  function pose(name) {
+  var poseTimer = null;
+  function pose(name, backToIdleAfter) {
     if (!img) return;
+    if (poseTimer) { window.clearTimeout(poseTimer); poseTimer = null; }
     var src = CHAPLIN[name] || CHAPLIN.idle;
-    if (img.getAttribute('src') === src) return;
-    img.setAttribute('src', src);
+    if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+    if (backToIdleAfter) {
+      poseTimer = window.setTimeout(function () { pose('idle'); }, backToIdleAfter);
+    }
   }
 
   /* --- normalization عربي --- */
@@ -84,7 +94,7 @@ var CHAPLIN = {
     var toks = t.split(' ');
     for (var i = 0; i < words.length; i++) {
       var w = words[i];
-      if (w.length <= 3) {
+      if (w.length <= 2) {
         if (toks.indexOf(w) !== -1) return true;
       } else if (t.indexOf(w) !== -1) {
         return true;
@@ -94,28 +104,30 @@ var CHAPLIN = {
   }
 
   var K = {
-    price: ['سعر', 'اسعار', 'بكام', 'كام', 'فلوس', 'خصم', 'تخفيض', 'عروض', 'رخيص', 'غالي', 'السعر'],
-    place: ['فين', 'العنوان', 'عنوان', 'مكان', 'موقع', 'اوصل', 'وصل', 'المحله', 'الشارع', 'جنب', 'الفرع', 'فروع'],
+    price: ['سعر', 'اسعار', 'بكام', 'فلوس', 'خصم', 'تخفيض', 'عروض', 'رخيص', 'غالي', 'تمن', 'ثمن'],
+    place: ['فين', 'العنوان', 'عنوان', 'مكان', 'موقع', 'اوصل', 'وصل', 'المحله', 'الشارع', 'امام', 'أمام', 'جنب', 'الفرع', 'فروع'],
     contact: ['اطلب', 'اشتري', 'شراء', 'طلب', 'واتس', 'واتساب', 'رقم', 'تليفون', 'تلفون', 'تواصل', 'اتواصل', 'اكلم', 'كلم', 'مكالمه'],
-    items: ['فيه', 'عندكم', 'منتجات', 'اقسام', 'قسم', 'قميص', 'قمصان', 'تيشيرت', 'تيشرت', 'بنطلون', 'بناطيل', 'جاكيت', 'جاكت', 'حزاء', 'احذيه', 'جزمة', 'اكسسوار', 'ملابس', 'تشكيله', 'مقاس', 'مقاسات', 'جديد']
+    items: ['فيه', 'عندكم', 'منتجات', 'اقسام', 'قسم', 'قميص', 'قمصان', 'تيشيرت', 'تيشرت', 'بنطلون', 'بناطيل', 'جاكيت', 'جاكت', 'حزاء', 'احذيه', 'جزمة', 'اكسسوار', 'كوتشي', 'كوتشيات', 'سنيكرز', 'ملابس', 'تشكيله', 'مقاس', 'مقاسات', 'جديد']
   };
 
   var A = {
     price: 'السعر بيتحدد على واتساب حسب القطعة. ابعتلنا على ' + PHONE + ' ونقولك السعر على طول.',
-    place: 'المحل في المحلة الكبرى، جنب مركز الشرطة.',
+    place: 'المحل في المحلة الكبرى، أمام مركز شرطة المحلة الكبرى.',
     contact: 'تقدر تطلب أو تستفسر على واتساب على الرقم ' + PHONE + '.',
-    items: 'عندنا ملابس رجالي: قمصان، تيشيرتات، بناطيل، جاكيتات، أحذية وإكسسوارات.',
+    items: 'عندنا ملابس شبابي: قمصان، تيشيرتات، بناطيل، جاكيتات، أحذية، كوتشيات وإكسسوارات.',
     hi: 'أهلاً بيك في BIANKO STORE. أنا شابلن، مساعد المحل. اسألني عن المكان، أو الأقسام، أو إزاي تطلب.',
+    thanks: 'العفو. لو احتجت أي حاجة تانية أنا موجود.',
     fallback: 'دي مش متاحة عندي، كلمنا على واتساب وهنرد عليك: ' + PHONE + '.'
   };
 
   function answer(q) {
-    if (hit(q, K.price)) return { text: A.price, wa: true };
-    if (hit(q, K.place)) return { text: A.place };
-    if (hit(q, K.contact)) return { text: A.contact, wa: true };
-    if (hit(q, K.items)) return { text: A.items, wa: true };
-    if (hit(q, ['سلام', 'اهلا', 'هاي', 'هلا', 'صباح', 'مساء', 'ازيك'])) return { text: A.hi };
-    return { text: A.fallback, wa: true };
+    if (hit(q, K.price)) return { text: A.price, wa: true, face: 'explaining' };
+    if (hit(q, K.place)) return { text: A.place, face: 'explaining' };
+    if (hit(q, K.contact)) return { text: A.contact, wa: true, face: 'explaining' };
+    if (hit(q, K.items)) return { text: A.items, wa: true, face: 'explaining' };
+    if (hit(q, ['شكرا', 'شكر', 'تسلم', 'تمام', 'ماشي'])) return { text: A.thanks, face: 'celebrating' };
+    if (hit(q, ['سلام', 'اهلا', 'هاي', 'هلا', 'صباح', 'مساء', 'ازيك'])) return { text: A.hi, face: 'celebrating' };
+    return { text: A.fallback, wa: true, face: 'sad' };
   }
 
   /* --- rendering --- */
@@ -153,14 +165,14 @@ var CHAPLIN = {
     busy = true;
     bubble(q, 'me');
     var t = typing();
-    pose('talk');
+    pose('thinking');
     window.setTimeout(function () {
       t.remove();
       var r = answer(q);
       bubble(r.text, 'bot', !!r.wa);
-      pose('open');
+      pose(r.face || 'explaining');
       busy = false;
-    }, 520);
+    }, 620);
   }
 
   var CHIPS = ['المحل فين؟', 'إزاي أطلب؟', 'فيه إيه عندكم؟', 'الأسعار؟'];
@@ -177,7 +189,7 @@ var CHAPLIN = {
   function openPanel() {
     panel.hidden = false;
     btn.setAttribute('aria-expanded', 'true');
-    pose('open');
+    pose('greeting', 2200);
     if (!greeted) {
       greeted = true;
       window.setTimeout(function () { bubble(A.hi, 'bot'); }, 220);
