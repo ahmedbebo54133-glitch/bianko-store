@@ -675,3 +675,22 @@ var CAT_IMG = {
 
 })();
 
+
+/* ---------- الشات: الكيبورد يفضل مفتوح بعد الإرسال + شيل الأسئلة المثبتة ---------- */
+(function(){
+ var form=document.querySelector('.ch-form'); if(!form) return;
+ var input=form.querySelector('input');
+ var send=form.querySelector('button')||form.querySelector('input[type=submit]');
+ var chips=document.querySelector('.ch-chips');
+ if(chips&&chips.parentNode) chips.parentNode.removeChild(chips);
+ if(send){
+  send.addEventListener('mousedown', function(e){ e.preventDefault(); });
+  send.addEventListener('pointerdown', function(e){ if(e.pointerType==='mouse') e.preventDefault(); });
+ }
+ form.addEventListener('submit', function(){
+  window.setTimeout(function(){
+   var p=document.querySelector('.ch-panel');
+   if(input && p && !p.hidden){ try{ input.focus({preventScroll:true}); }catch(err){ input.focus(); } }
+  },20);
+ }, false);
+})();
