@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>صفحة زرع مؤقتة — BIANKO STORE</title>
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#070b12;color:#f4f2ec;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:24px;line-height:1.7}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:20px;margin:0 0 6px}
+p.s{margin:0 0 18px;font-size:13px;color:rgba(244,242,236,.6)}
+label{display:block;font-size:12.5px;color:rgba(244,242,236,.65);margin:12px 0 6px}
+input{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1px solid rgba(244,242,236,.14);background:rgba(255,255,255,.04);color:#f4f2ec;font:inherit;font-size:15px}
+button{margin-top:16px;width:100%;padding:14px;border-radius:12px;border:0;background:#e8c15a;color:#1a1206;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+button[disabled]{opacity:.55;cursor:default}
+button.ghost{background:transparent;border:1px solid rgba(244,242,236,.18);color:#f4f2ec;font-weight:600}
+#log{margin-top:18px;padding:14px;border-radius:12px;border:1px solid rgba(244,242,236,.12);background:rgba(255,255,255,.03);font-size:13.5px;white-space:pre-wrap;min-height:70px}
+.big{font-size:26px;font-weight:800;color:#e8c15a}
+.row{display:flex;gap:14px;margin-top:6px;font-size:13px;color:rgba(244,242,236,.7)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>صفحة زرع الكتالوج (مؤقتة)</h1>
+  <p class="s">مش مربوطة بأي لينك في الموقع. بتتستخدم مرة واحدة لنقل كتالوج المنتجات من الكود إلى collection <code>products</code> في Firestore. بعد الزرع تتشال من الريبو.</p>
+
+  <div id="authBox">
+    <label for="em">إيميل الحساب</label>
+    <input id="em" type="email" autocomplete="username" value="tikstore.eg@gmail.com">
+    <label for="pw">الباسورد</label>
+    <input id="pw" type="password" autocomplete="current-password">
+    <button id="btnLogin" type="button">تسجيل الدخول</button>
+  </div>
+
+  <div id="seedBox" hidden>
+    <div class="row"><span>مسجل كـ: <b id="who"></b></span></div>
+    <button id="btnSeed" type="button">ازرع الكتالوج</button>
+    <button id="btnOut" class="ghost" type="button">خروج</button>
+  </div>
+
+  <div id="log">جاهز.</div>
+</div>
+
+<script type="module">
+import { firebaseConfig } from './firebase-config.js';
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
+import { getFirestore, doc, setDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js';
+
+const PRODUCTS = [
+ {
+  "category": "jackets",
+  "name": "جاكيت جينز",
+  "desc": "جاكيت جينز كلاسيك بأزرار.",
+  "image": "",
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "colors": [
+   "أزرق",
+   "أسود"
+  ],
+  "order": 1,
+  "soldOut": false
+ },
+ {
+  "category": "jackets",
+  "name": "جاكيت بومبر",
+  "desc": "خفيف، ياقة مضلعة.",
+  "image": "",
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "colors": [
+   "أسود",
+   "زيتي",
+   "بيج"
+  ],
+  "order": 2,
+  "soldOut": false
+ },
+ {
+  "category": "jackets",
+  "name": "جاكيت جلد",
+  "desc": "جلد صناعي بملمس مطفي.",
+  "image": "",
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "colors": [
+   "أسود",
+   "بني"
+  ],
+  "order": 3,
+  "soldOut": false
+ },
+ {
+  "category": "jackets",
+  "name": "جاكيت خفيف",
+  "desc": "جاكيت ربيعي بدون بطانة.",
+  "image": "",
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "colors": [
+   "رمادي",
+   "كحلي"
+  ],
+  "order": 4,
+  "soldOut": false
+ },
+ {
+  "category": "pants",
+  "name": "بنطلون قماش",
+  "desc": "بنطلون رسمي بقصّة مستقيمة.",
+  "image": "",
+  "sizes": [
+   "30",
+   "32",
+   "34",
+   "36",
+   "38"
+  ],
+  "colors": [
+   "أسود",
+   "كحلي",
+   "رمادي"
+  ],
+  "order": 1,
+  "soldOut": false
+ },
+ {
+  "category": "pants",
+  "name": "بنطلون كارجو",
+  "desc": "جيوب جانبية، قصّة واسعة.",
+  "image": "",
+  "sizes": [
+   "30",
+   "32",
+   "34",
+   "36",
+   "38"
+  ],
+  "colors": [
+   "أسود",
+   "بيج"
+  ],
+  "order": 2,
+  "soldOut": false
+ },
+ {
+  "category": "shirts",
+  "name": "قميص كلاسيك",
+  "desc": "قماش مريح، قصّة عادية.",
+  "image": "",
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "colors": [
+   "أبيض",
+   "أسود",
+   "كحلي",
+   "زيتي"
+  ],
+  "order": 1,
+  "soldOut": false
+ },
+ {
+  "category": "shirts",
+  "name": "قميص أبيض",
+  "desc": "قميص أبيض نضيف لكل يوم.",
+  "image": "",
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "colors": [
+   "أبيض",
+   "أسود",
+   "كحلي",
+   "زيتي"
+  ],
+  "order": 2,
+  "soldOut": false
+ },
+ {
+  "category": "shoes",
+  "name": "حذاء كلاسيك",
+  "desc": "حذاء رسمي بجلد مطفي.",
+  "image": "",
+  "sizes": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45"
+  ],
+  "colors": [
+   "أسود",
+   "بني"
+  ],
+  "order": 1,
+  "soldOut": false
+ },
+ {
+  "category": "sneakers",
+  "name": "كوتشي رياضي",
+  "desc": "نعل مرن، خامة تنفّس.",
+  "image": "",
+  "sizes": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45"
+  ],
+  "colors": [
+   "أبيض",
+   "أسود"
+  ],
+  "order": 1,
+  "soldOut": false
+ },
+ {
+  "category": "sneakers",
+  "name": "كوتشي مشي",
+  "desc": "خفيف ومريح لساعات طويلة.",
+  "image": "",
+  "sizes": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45"
+  ],
+  "colors": [
+   "رمادي",
+   "أسود"
+  ],
+  "order": 2,
+  "soldOut": false
+ },
+ {
+  "category": "sweatshirts",
+  "name": "هودي أوفرسايز",
+  "desc": "هودي واسع بخامة ثقيلة.",
+  "image": "",
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "colors": [
+   "أسود",
+   "رمادي",
+   "بيج"
+  ],
+  "order": 1,
+  "soldOut": false
+ },
+ {
+  "category": "sweatshirts",
+  "name": "سويت شيرت بطبعة",
+  "desc": "طبعة صغيرة على الصدر.",
+  "image": "",
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "colors": [
+   "بيج",
+   "أسود"
+  ],
+  "order": 2,
+  "soldOut": false
+ },
+ {
+  "category": "tshirts",
+  "name": "تيشيرت سادة",
+  "desc": "قطن ناعم، قصّة عادية.",
+  "image": "",
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "colors": [
+   "أبيض",
+   "أسود",
+   "رمادي",
+   "كحلي"
+  ],
+  "order": 1,
+  "soldOut": false
+ },
+ {
+  "category": "accessories",
+  "name": "حزام جلد",
+  "desc": "حزام بإبزيم معدني بسيط.",
+  "image": "",
+  "sizes": [
+   "مقاس واحد"
+  ],
+  "colors": [
+   "أسود",
+   "بني"
+  ],
+  "order": 1,
+  "soldOut": false
+ },
+ {
+  "category": "accessories",
+  "name": "كاب",
+  "desc": "كاب قطن بقصّة كلاسيك.",
+  "image": "",
+  "sizes": [
+   "مقاس واحد"
+  ],
+  "colors": [
+   "أسود",
+   "بيج",
+   "كحلي"
+  ],
+  "order": 2,
+  "soldOut": false
+ },
+ {
+  "category": "accessories",
+  "name": "كرافتة",
+  "desc": "كرافتة سادة، عرض متوسط.",
+  "image": "",
+  "sizes": [
+   "مقاس واحد"
+  ],
+  "colors": [
+   "أسود",
+   "كحلي",
+   "خمري"
+  ],
+  "order": 3,
+  "soldOut": false
+ },
+ {
+  "category": "accessories",
+  "name": "جوارب",
+  "desc": "طقم جوارب قطن.",
+  "image": "",
+  "sizes": [
+   "مقاس واحد"
+  ],
+  "colors": [
+   "أسود",
+   "أبيض",
+   "رمادي"
+  ],
+  "order": 4,
+  "soldOut": false
+ }
+];
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const logEl = document.getElementById('log');
+const byId = (id) => document.getElementById(id);
+function log(t) { logEl.textContent = t; }
+
+function productId(p) { return p.category + '-' + p.order; }
+
+onAuthStateChanged(auth, (u) => {
+  byId('authBox').hidden = !!u;
+  byId('seedBox').hidden = !u;
+  if (u) byId('who').textContent = u.email;
+});
+
+byId('btnLogin').addEventListener('click', async () => {
+  const email = byId('em').value.trim();
+  const pass = byId('pw').value;
+  if (!email || !pass) { log('اكتب الإيميل والباسورد.'); return; }
+  byId('btnLogin').disabled = true;
+  try {
+    await signInWithEmailAndPassword(auth, email, pass);
+    log('تم تسجيل الدخول. اضغط «ازرع الكتالوج».');
+  } catch (e) {
+    log('مشكلة في الدخول: ' + ((e && e.code) ? e.code : 'خطأ'));
+  } finally { byId('btnLogin').disabled = false; }
+});
+
+byId('btnOut').addEventListener('click', async () => { try { await signOut(auth); } catch (e) {} log('خروج.'); });
+
+byId('btnSeed').addEventListener('click', async () => {
+  const btn = byId('btnSeed');
+  btn.disabled = true;
+  let ok = 0, fail = 0;
+  const cats = new Set();
+  for (let i = 0; i < PRODUCTS.length; i++) {
+    const p = PRODUCTS[i];
+    try {
+      await setDoc(doc(db, 'products', productId(p)), {
+        category: p.category,
+        name: p.name,
+        desc: p.desc,
+        image: p.image || '',
+        sizes: p.sizes || [],
+        colors: p.colors || [],
+        order: p.order || 0,
+        soldOut: !!p.soldOut,
+        createdAt: serverTimestamp()
+      });
+      ok++;
+      cats.add(p.category);
+      log('بيكتب... ' + ok + ' / ' + PRODUCTS.length);
+    } catch (e) {
+      fail++;
+      log('فشل عند «' + p.name + '»: ' + ((e && e.code) ? e.code : 'خطأ') + '\nتم حتى الآن: ' + ok + ' منتج.');
+      break;
+    }
+  }
+  btn.disabled = false;
+  logEl.innerHTML = 'خلصنا.<br><span class="big">' + ok + '</span> منتج اتكتب في <b>' + cats.size + '</b> قسم.' +
+    (fail ? '<br>فيه ' + fail + ' فشل — شوف الرسالة فوق.' : '') +
+    '<br><span style="color:rgba(244,242,236,.55)">لو شغّلتها تاني بتكتب نفس الـids من غير تكرار.</span>';
+});
+</script>
+</body>
+</html>
