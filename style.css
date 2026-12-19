@@ -749,3 +749,17 @@ main{padding-bottom:clamp(90px,9vw,130px)}
 .brand-mark,.ftr-mark{color:#f7f4ee}
 .kicker,.eyebrow{color:#b8353b}
 .card-img{border-color:rgba(255,255,255,.08)}
+
+/* ---------- chaplin: cream figure via inversion (sharp on dark) ---------- */
+.ch-btn img{filter:invert(1) sepia(.22) saturate(.5) brightness(1.04) contrast(1.06)}
+
+/* ---------- 6:46: mobile chaplin 80px + clearance ---------- */
+.ch-btn img{filter:none}
+@media (max-width:700px){
+  .ch-btn{--chw:80px}
+  .ch{bottom:72px}
+  main{padding-bottom:190px}
+  .ftr{padding-bottom:210px}
+  .items{padding-bottom:8px}
+  .item-cta{margin-top:auto}
+}

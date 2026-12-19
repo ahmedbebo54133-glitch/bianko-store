@@ -7,15 +7,15 @@
 /* ---------- صور شابلن ----------
    استبدل الملفات في assets/ بنفس الأسماء فقط، ومش محتاج تعدل الكود. */
 var CHAPLIN = {
-  idle:       'assets/chaplin-01-idle.png',
-  thinking:   'assets/chaplin-02-thinking.png',
-  greeting:   'assets/chaplin-03-greeting.png',
-  sad:        'assets/chaplin-04-sad.png',
-  surprised:  'assets/chaplin-05-surprised.png',
-  explaining: 'assets/chaplin-06-explaining.png',
-  annoyed:    'assets/chaplin-07-annoyed.png',
-  celebrating:'assets/chaplin-08-celebrating.png',
-  angry:      'assets/chaplin-09-angry.png'
+  idle:       'assets/chaplin-01-v2.png',
+  thinking:   'assets/chaplin-02-v2.png',
+  greeting:   'assets/chaplin-03-v2.png',
+  sad:        'assets/chaplin-04-v2.png',
+  surprised:  'assets/chaplin-05-v2.png',
+  explaining: 'assets/chaplin-06-v2.png',
+  annoyed:    'assets/chaplin-07-v2.png',
+  celebrating:'assets/chaplin-08-v2.png',
+  angry:      'assets/chaplin-09-v2.png'
 };
 
 /* ---------- صور المنتجات ----------
