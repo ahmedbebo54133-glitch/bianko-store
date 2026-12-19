@@ -940,3 +940,7 @@ body.pg-cat .items{padding-bottom:170px}
 .qb:active{background:rgba(232,193,90,.14)}
 .qb-n{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#e8c15a;color:#1a1206;font-size:11px;font-weight:800}
 @media (max-width:360px){.qb{font-size:12.5px;padding:0 6px}}
+/* ---------- الألوان بقت أزرار اختيار زي المقاسات ---------- */
+button.cl{font-family:inherit;font-size:11.5px;line-height:1.1;color:var(--muted);background:transparent;cursor:pointer;transition:.2s var(--ease)}
+button.cl:hover{border-color:var(--line-3);color:var(--text)}
+button.cl.on{background:#e8c15a;border-color:#e8c15a;color:#080808;font-weight:700}
