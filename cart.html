@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="mobile.css">
 </head>
-<body>
+<body class="pg-cart">
 
 <header class="hdr" id="hdr">
   <div class="wrap hdr-in">
@@ -61,8 +61,10 @@
       <div class="cart-list" id="cartList"></div>
 
       <div class="cart-empty" id="cartEmpty">
-        <p>صفحتك فاضية لسه.</p>
-        <a class="btn btn-ghost" href="index.html#categories">اختار من الأقسام</a>
+        <svg class="cart-empty-ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M10 15h28l-2.4 22a3 3 0 0 1-3 2.7H15.4a3 3 0 0 1-3-2.7Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M17 15v-2.6a7 7 0 0 1 14 0V15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <p class="cart-empty-t">سلتك فاضية</p>
+        <p class="cart-empty-s">اختار القطعة اللي عجبتك من الأقسام وارجع هنا.</p>
+        <a class="btn btn-ghost" href="index.html#categories">شوف الأقسام</a>
       </div>
 
       <div class="cart-done" id="cartDone" hidden>
@@ -71,6 +73,11 @@
           <strong>تم إرسال طلبك</strong>
           <p>النظام لسه تجريبي والتوكن مش متحط، فالطلب مش هيوصل بجد دلوقتي.</p>
         </div>
+      </div>
+
+      <div class="cart-sum" id="cartSum" hidden>
+        <span class="cart-sum-line">عدد القطع: <b id="cartSumNum">0</b></span>
+        <span class="cart-sum-line">التوصيل خلال ٣٠ دقيقة</span>
       </div>
 
       <div class="cart-foot" id="cartFoot" hidden>
