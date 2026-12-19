@@ -280,6 +280,7 @@ var PRODUCT_IMG = {
  panel.hidden = false;
  lockBody();
  showScrim();
+ document.body.classList.add('chat-open');
  btn.setAttribute('aria-expanded', 'true');
  pose('greeting', 2200);
  if (!greeted) {
@@ -292,6 +293,7 @@ var PRODUCT_IMG = {
  panel.hidden = true;
  unlockBody();
  hideScrim();
+ document.body.classList.remove('chat-open');
  btn.setAttribute('aria-expanded', 'false');
  pose('idle');
  }
