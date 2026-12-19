@@ -226,13 +226,30 @@ var PRODUCT_IMG = {
  bubble(q, 'me');
  var t = typing();
  pose('thinking');
- window.setTimeout(function () {
+ var done = false;
+ function finish(text, wa, face) {
+ if (done) return;
+ done = true;
  t.remove();
- var r = answer(q);
- bubble(r.text, 'bot', !!r.wa);
- pose(r.face || 'explaining');
+ bubble(text, 'bot', !!wa);
+ pose(face || 'explaining');
  busy = false;
- }, 620);
+ }
+ function local() { var r = answer(q); finish(r.text, r.wa, r.face); }
+ var timer = window.setTimeout(local, 9000);
+ try {
+ fetch('/api/chaplin', {
+ method: 'POST',
+ headers: { 'content-type': 'application/json' },
+ body: JSON.stringify({ q: q })
+ }).then(function (res) { return res.ok ? res.json() : null; })
+ .then(function (data) {
+ window.clearTimeout(timer);
+ var txt = data && data.reply ? String(data.reply).trim() : '';
+ if (txt) { finish(txt, false, 'explaining'); } else { local(); }
+ })
+ .catch(function () { window.clearTimeout(timer); local(); });
+ } catch (e) { window.clearTimeout(timer); local(); }
  }
 
  var CHIPS = ['المحل فين؟', 'إزاي أطلب؟', 'فيه إيه عندكم؟', 'الأسعار؟'];
