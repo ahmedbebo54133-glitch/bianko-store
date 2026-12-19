@@ -746,7 +746,7 @@ main{padding-bottom:clamp(90px,9vw,130px)}
 :root{--red:#e8c15a;--red-hi:#f2d27c}
 .btn-solid{background:var(--red);color:#0a0f18;border-color:var(--red)}
 .btn-solid:hover{background:var(--red-hi);border-color:var(--red-hi)}
-.brand-mark,.ftr-mark{color:#f2d27c}
+.brand-mark,.ftr-mark{color:#f7f4ee}
 .kicker,.eyebrow{color:#e8c15a}
 .card-img{border-color:rgba(255,255,255,.08)}
 
@@ -869,17 +869,22 @@ p,li,.sec-lead,.pg-lead,.item-desc,.card-desc,.hero .lead{line-height:1.85}
  .pg-cart .ch{bottom:118px}
  .pg-cart .wa-float{bottom:70px}
 }
-/* الشات على الموبايل: شيت من تحت + طبقة تعتيم */
-.ch-scrim{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:90;display:none}
+/* الشات على الموبايل: نافذة مدورة في نص الشاشة زي نافذة تشوبر */
+.ch-scrim{position:fixed;inset:0;background:rgba(7,11,18,.62);z-index:90;display:none}
 .ch-scrim.on{display:block}
 @media (max-width:700px){
  .ch-panel{
-  position:fixed;left:0;right:0;bottom:0;width:100%;max-width:none;
-  height:72vh;height:72dvh;min-height:520px;max-height:78vh;max-height:78dvh;
-  border-radius:22px 22px 0 0;z-index:95;box-shadow:0 -18px 50px rgba(0,0,0,.8);
+  position:fixed;left:12px;right:12px;bottom:196px;width:auto;max-width:none;
+  height:min(420px,44vh);height:min(420px,44dvh);max-height:46vh;max-height:46dvh;min-height:300px;
+  border-radius:20px;z-index:95;box-shadow:0 24px 60px rgba(0,0,0,.6);
  }
  .ch-panel[hidden]{display:none}
- .ch-top{padding:14px 16px}
- .ch-x{width:32px;height:32px;font-size:18px}
- .ch-form{padding-bottom:calc(11px + env(safe-area-inset-bottom))}
+ .ch-top{padding:11px 12px}
+ .ch-x{width:30px;height:30px;font-size:17px}
+ .ch-form{padding-bottom:calc(9px + env(safe-area-inset-bottom))}
+}
+
+/* شابلن يفضل ظاهر فوق التعتيم وبره نافذة الشات */
+@media (max-width:700px){
+ body.chat-open .ch{z-index:96}
 }
