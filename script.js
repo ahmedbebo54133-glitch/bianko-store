@@ -628,8 +628,7 @@ var CAT_IMG = {
  }
 
  /* شابلن تحت الكروت في صفحات الأقسام */
- var items=document.querySelector('.items'),ch=document.querySelector('.ch');
- if(items&&ch&&ch.parentNode){document.body.classList.add('pg-cat');items.parentNode.insertBefore(ch,items.nextSibling)}
+
 })();
 
 /* ---------- الشات: سلوك واحد نضيف (بدون أي ترقيع) ---------- */
