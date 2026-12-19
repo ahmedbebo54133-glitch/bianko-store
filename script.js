@@ -226,3 +226,120 @@ var CHAPLIN = {
     });
   }
 })();
+
+
+/* ---------- cart (demo, stored locally) ---------- */
+(function(){
+  var KEY = 'bianko_cart_v1';
+  function read(){
+    try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch(e){ return []; }
+  }
+  function write(list){
+    try { localStorage.setItem(KEY, JSON.stringify(list)); } catch(e){}
+    paintBadge();
+    if (document.getElementById('cartList')) renderCart();
+  }
+  function paintBadge(){
+    var n = read().length, b = document.getElementById('cartCount');
+    if (!b) return;
+    if (n > 0) { b.textContent = n; b.hidden = false; } else { b.hidden = true; }
+  }
+  var toastEl = null, toastT = null;
+  function toast(msg){
+    if (!toastEl) {
+      toastEl = document.createElement('div');
+      toastEl.className = 'toast';
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = msg;
+    requestAnimationFrame(function(){ toastEl.classList.add('on'); });
+    clearTimeout(toastT);
+    toastT = setTimeout(function(){ toastEl.classList.remove('on'); }, 1900);
+  }
+
+  function orderText(list){
+    var lines = ['طلب جديد من موقع BIANKO STORE:'];
+    for (var i = 0; i < list.length; i++) {
+      lines.push((i + 1) + ') ' + list[i].name + ' — ' + list[i].cat + ' — مقاس ' + list[i].size);
+    }
+    return lines.join('\n');
+  }
+
+  // add to cart from category pages
+  var cards = document.querySelectorAll('.item');
+  for (var i = 0; i < cards.length; i++) {
+    (function(card){
+      var btns = card.querySelectorAll('.sz');
+      for (var k = 0; k < btns.length; k++) {
+        btns[k].addEventListener('click', function(){
+          var all = card.querySelectorAll('.sz');
+          for (var m = 0; m < all.length; m++) all[m].classList.remove('on');
+          this.classList.add('on');
+        });
+      }
+      var add = card.querySelector('[data-add]');
+      if (!add) return;
+      add.addEventListener('click', function(){
+        var on = card.querySelector('.sz.on');
+        var size = on ? on.getAttribute('data-sz') : (btns[0] ? btns[0].getAttribute('data-sz') : '—');
+        if (!on && btns[0]) btns[0].classList.add('on');
+        var list = read();
+        var name = card.getAttribute('data-item');
+        var dup = false;
+        for (var d = 0; d < list.length; d++) {
+          if (list[d].name === name && list[d].size === size) dup = true;
+        }
+        if (dup) { toast('القطعة دي مضافة بالفعل'); return; }
+        list.push({ name: name, cat: card.getAttribute('data-cat') || '', size: size });
+        write(list);
+        toast('تمت الإضافة إلى صفحتك');
+      });
+    })(cards[i]);
+  }
+
+  // cart page
+  function renderCart(){
+    var list = read();
+    var box = document.getElementById('cartList');
+    var empty = document.getElementById('cartEmpty');
+    var foot = document.getElementById('cartFoot');
+    if (!box) return;
+    box.innerHTML = '';
+    for (var i = 0; i < list.length; i++) {
+      (function(item, idx){
+        var row = document.createElement('div');
+        row.className = 'cart-row';
+        row.innerHTML = '<div class="cart-row-main"><span class="cart-row-name"></span>' +
+                        '<span class="cart-row-meta"></span></div>' +
+                        '<span class="cart-row-size"></span>' +
+                        '<button class="cart-del" type="button" aria-label="مسح">×</button>';
+        row.querySelector('.cart-row-name').textContent = item.name;
+        row.querySelector('.cart-row-meta').textContent = item.cat;
+        row.querySelector('.cart-row-size').textContent = 'مقاس ' + item.size;
+        row.querySelector('.cart-del').addEventListener('click', function(){
+          var l = read();
+          l.splice(idx, 1);
+          write(l);
+          toast('تم المسح');
+        });
+        box.appendChild(row);
+      })(list[i], i);
+    }
+    if (empty) empty.hidden = list.length > 0;
+    if (foot) foot.hidden = list.length === 0;
+  }
+
+  var checkout = document.getElementById('cartCheckout');
+  if (checkout) {
+    checkout.addEventListener('click', function(){
+      var list = read();
+      if (!list.length) return;
+      var text = orderText(list);
+      window.open('https://t.me/share/url?url=' + encodeURIComponent(location.origin + '/bianko-store/') +
+                  '&text=' + encodeURIComponent(text), '_blank', 'noopener');
+    });
+  }
+
+  paintBadge();
+  renderCart();
+})();
